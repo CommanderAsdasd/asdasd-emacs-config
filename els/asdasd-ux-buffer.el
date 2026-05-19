@@ -1,3 +1,5 @@
+(require 'asdasd-time)
+
 (defun asdasd-ux-buffer-get-current-buffer-process (args)
   ""
   (interactive "P")
@@ -16,10 +18,10 @@
       (switch-to-buffer new-scratch-buffer)
       (funcall (intern mode)))))
 
-(defun asdasd-ux-buffer-switch-to-buffer-type (prompt initial)
+(defun asdasd-ux-buffer-switch-to-buffer-type (prompt initial &optional sources)
   "interface for generic buffer initial prompt"
   (interactive)
-  (consult--multi consult-buffer-sources
+  (consult--multi (if sources sources consult-buffer-sources)
                 :require-match
                 (confirm-nonexistent-file-or-buffer)
                 :prompt prompt
@@ -55,7 +57,15 @@
 (defun asdasd-ux-buffer-switch-to-org ()
   ""
   (interactive)
-  (asdasd-ux-buffer-switch-to-buffer-type "Org buffer:" "\\\.org "))
+  (asdasd-ux-buffer-switch-to-buffer-type "Org buffer:"
+                                          (concat "\\\.org " (when current-prefix-arg (asdasd-time-get-date current-prefix-arg)))
+                                          '(consult--source-buffer)))
+
+
+;; (defun asdasd-ux-buffer-switch-to-org ()
+;;   ""
+;;   (interactive)
+;;   (asdasd-ux-buffer-switch-to-buffer-type "Org buffer:" "\\\.org "))
 
 (advice-add 'asdasd-ux-buffer-switch-to-org :before #'asdasd-ux-advice-vertico-sort-alpha)
 
@@ -100,7 +110,9 @@
   ("C-x k p" . consult-project-buffer)
   ("C-x k *" . asdasd-ux-buffer-switch-to-special)
   ("C-x k f" . asdasd-ux-buffer-switch-to-same-file-type)
-  ("C-x k b" . asdasd-ux-buffer-switch-to-babel-sessions))
+  ("C-x k b" . asdasd-ux-buffer-switch-to-babel-sessions)
+  ("C-x k h" . asdasd-ux-buffer-switch-to-howm)
+  ("C-x k M" . consult-read-messages-buffer))
 
 ;; (global-set-key (kbd "C-x H") 'previous-buffer)
 ;; (global-set-key (kbd "C-x L") 'next-buffer)
@@ -114,6 +126,7 @@
   "Use `consult-completing-read` to read lines from the *Messages* buffer."
   (interactive)
   (let* ((messages-buffer "*Messages*")
+         (vertico-sort-override-function 'minibuffer-sort-alphabetically)
          (lines (when (get-buffer messages-buffer)
                   (split-string (with-current-buffer messages-buffer
                                   (buffer-substring-no-properties (point-min) (point-max)))
@@ -125,6 +138,9 @@
         (when selected-line
           (message "%s" selected-line))))))
 
-(use-package eyebrowse)
+(use-package eyebrowse
+  :config (eyebrowse-mode 'toggle))
+
+(use-package activities)
 
 (provide 'asdasd-ux-buffer)

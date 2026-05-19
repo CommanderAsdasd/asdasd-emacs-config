@@ -13,10 +13,7 @@
 
 
 (use-package rainbow-blocks-bg
-  :straight (:repo "https://github.com/seanirby/rainbow-blocks-bg"))
-
-(use-package idle-highlight-mode
-  :custom)
+  :straight (:host github :repo "https://github.com/seanirby/rainbow-blocks-bg"))
 
 (use-package idle-highlight-mode
   :config )

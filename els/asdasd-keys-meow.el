@@ -1,3 +1,4 @@
+
 (asdasd-ux-config-load '("asdasd-ux-keys-homerow.el" "asdasd-ui-cursor.el"))
 
 (defun asdasd-keys-meow-reset-compare-winwows ()
@@ -69,7 +70,7 @@
   
   ;; ("M-J" .  asdasd-keys-meow-switch-insert-mode)
   ("C-S-j" .  asdasd-keys-meow-switch-insert-mode)
-  ("S-SPC" .  asdasd-keys-meow-switch-insert-mode)
+  ;; ("S-SPC" .  asdasd-keys-meow-switch-insert-mode)
   ("C-S-SPC" .  asdasd-keys-meow-switch-emacs-mode)
   :custom
   (meow-use-clipboard t)
@@ -125,7 +126,7 @@
    '("e" . meow-next-word)
    '("e" . meow-next-symbol)
    '("f" . meow-find)
-   '("g" . meow-block)
+   '("g" . execute-extended-command)
    '("j" . highlight-symbol-at-point)
    '("J" . unhighlight-regexp)
    '("i" . avy-goto-char-timer)
@@ -203,7 +204,7 @@
    '("e" . meow-next-word)
    '("e" . meow-next-symbol)
    '("f" . meow-find)
-   '("g" . meow-block)
+   '("g" . execute-extended-command)
    '("j" . highlight-symbol-at-point)
    '("J" . unhighlight-regexp)
    '("i" . avy-goto-char-timer)

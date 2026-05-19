@@ -30,7 +30,11 @@
 (straight-use-package 'use-package)
 
 (use-package straight
-  :custom (load-prefer-newer t))
+  :custom (load-prefer-newer t)
+  :bind
+  ("C-c p w" . straight-visit-package-website)
+  ("C-c p v" . straight-visit-package)
+  )
 
 
 (provide 'asdasd-package-straight)

@@ -60,9 +60,29 @@
 ;;     (print (match-beginning nil))
 ;;       ))
 
+;; TODO I fucking hate `search-forward' and `replace-match'
 (defun asdasd-ux-text-split-on-substring (substring)
   (interactive "MSplit on:\n")
-  (replace-string substring (concat (if current-prefix-arg nil substring) "\n") nil (region-beginning) (region-end)))
+  (let ((beg (min (point) (mark)))
+         (end (max (point) (mark))))
+        (goto-char beg)
+        (while (search-forward substring end t)
+          (replace-match (concat "\n" (when current-prefix-arg substring)) nil t))))
+
+
+  
+
+;; (defun asdasd-ux-text-split-on-substring (substring)
+;;   (interactive "MSplit on:\n")
+;;   (replace-string substring (concat (unless current-prefix-arg substring) "\n") nil (region-beginning) (region-end)))
+
+(defun asdasd-ux-text-split-commas-and-or-but ()
+  (interactive)
+  (asdasd-ux-text-split-on-substring ",")
+  (asdasd-ux-text-split-on-substring "and")
+  (asdasd-ux-text-split-on-substring "but")
+  (asdasd-ux-text-split-on-substring " or ")
+  )
 
 (defun perform-action-on-regexp-matches (regexp action)
   "Perform ACTION on each regexp match in the current buffer."

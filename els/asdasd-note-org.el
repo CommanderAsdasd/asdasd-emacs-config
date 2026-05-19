@@ -40,6 +40,7 @@
     "occur only src blocks"
     (interactive)
     (org-occur "src"))
+  
   (add-hook 'org-insert-heading-hook 'org-node-ensure-crtime-property)
   (add-hook 'org-insert-heading-hook 'org-hide-drawers-make-overlays)
   

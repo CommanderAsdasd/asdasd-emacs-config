@@ -1,4 +1,4 @@
-(use-package xref
+mmuse-package xref
   :straight (:type built-in)
   :bind ("C-," . xref-find-definitions))
 
@@ -8,6 +8,7 @@
         ("C-S-M-k" indent-rigidly-left-to-tab-stop)))
 
 (use-package outline
+  ;; :bind (:map outline-mode-map ("\\" . outline-indent-toggle-fold))
   :config (add-hook 'prog-mode 'outline-minor-mode))
 
 
@@ -36,5 +37,7 @@
 
 (use-package refactor
   )
+
+
 
 (provide 'asdasd-code)

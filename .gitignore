@@ -8,6 +8,7 @@ transient/*
 savehist.el
 recentf-save.el
 mc-list.el
+eshell/history
 project-list.el
 persistent-scratch.el
 bookmark-default.el
@@ -15,3 +16,5 @@ bookmark-default.el
 tmp*
 .project.org
 custom.el
+url/*
+tree-sitter/*
