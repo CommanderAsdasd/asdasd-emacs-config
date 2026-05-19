@@ -45,10 +45,16 @@
 (defun asdasd-sync-commit-config ()
   ""
   (interactive)
-  (let ((default-directory user-emacs-directory))
-    (async-shell-command "git add .")
-    (async-shell-command (format "git commit -m %s" (asdasd-time-get-date nil "%Y-%m-%d-%H%M%S autocommit")))
-    ))
+  (let* ((default-directory user-emacs-directory)
+         (process-name (format "*%s*" (compile-time-function-name)))
+         (buffer-name process-name))
+    
+    (start-process-shell-command process-name buffer-name "git add .")
+    (start-process-shell-command process-name buffer-name (format "git commit -m \"%s\"" (asdasd-time-get-date nil "%Y-%m-%d-%H%M%S autocommit"))))
+  ;; (asdasd-sync-wsl-emacs-d-push)
+  ;; (asdasd-sync-wsl-emacs-d-fetch)
+  )
+
 
 
 (provide 'asdasd-sync)
