@@ -1,3 +1,6 @@
+(require 'asdasd-time)
+(require 'asdasd-note-howm)
+
 (defcustom asdasd-note-org-node-transclusion-nodes '() "prepared list of transcluded nodes")
 
 (defun asdasd-note-org-node-embark-insert (node)
@@ -42,7 +45,11 @@
 
 ;; useP
 
+(use-package truename-cache
+  :straight (:host github :repo "meedstrom/truename-cache"))
+
 (use-package org-mem
+  :after truename-cache
   :custom
   (org-mem-do-sync-with-org-id t)
   (org-mem-watch-dirs (list howm-directory))
@@ -72,9 +79,8 @@
   (asdasd-note-org-node-find "id-"))
 
 (use-package org-node
-  
   :custom
-  (org-node-display-sort-fn #'org-node-sort-by-file-mtime)
+  (org-node-display-sort-fn #'vertico-sort-alpha)
   (org-node-renames-allowed-dirs (list howm-directory))
   (org-roam-node-default-sort 'file-atime)
   (org-node-seq-defs
@@ -97,7 +103,13 @@
      "d" "Dailies" howm-directory nil t)))
   (org-node-extra-id-dirs (list howm-directory "~/git/"))
   ;; (org-mem-watch-dirs)
-  :config (org-node-cache-mode 1)
+  :config
+  
+  
+  (advice-add 'org-node-find :around #'asdasd-ux-advice-vertico-sort-alpha)
+  (add-hook 'howm-after-save-hook 'org-node-rename-file-by-title)
+  ;; (add-hook 'howm-mode-hook 'org-mode)
+  (org-node-cache-mode 1)
   (add-hook 'org-node-insert-link-hook 'org-id-get-create)
   (org-node-backlink-mode 1)
   :bind-keymap ("C-c o f" . org-node-global-prefix-map)
@@ -112,21 +124,14 @@
   ("C-c o i" . org-node-insert-link)
   ("C-c o n i" . asdasd-note-org-node-find-id)
   (:map org-node-global-prefix-map ("t" . asdasd-note-org-node-find-today)
-  (:map
-   embark-general-map
-   ("T" . asdasd-note-org-node-embark-add-to-transclusion)
-   ("n i" . asdasd-note-org-node-embark-insert))
   
-  (:map org-mode-map
-        ("C-c C-c" . org-ctrl-c-ctrl-c)
-        ("C-c c" . org-node-add-tags-here))))
-
-
-
+  
+        (:map org-mode-map
+              ("C-c C-c" . org-ctrl-c-ctrl-c)
+              ("C-c c" . org-node-add-tags-here))))
 
 (use-package org-node-fakeroam
   :config )
-
 
 
 

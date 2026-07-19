@@ -4,9 +4,7 @@
   (interactive "M")
   (browse-url (concat "https://mail.google.com/mail/u/0/#search/" search-string)))
 
-(defun asdasd-ux-web-yt-dlp-download-video (url)
-  (interactive "MUrl:")
-  (start-process-shell-command "yt-dlp download" "yt-dlp download" (concat "d:/yt-dlp.exe " url)))
+
 
 (defun asdasd-ux-web-browse-random-glsl-sandbox-page ()
   "Browses a random GLSL Sandbox page."

@@ -1,9 +1,15 @@
+(require 'asdasd-ux-advice)
+
 (use-package compat
   :straight (compat :host github :repo "emacs-compat/compat"))
 
 (use-package orderless)
 
 ;; consult - completing-read replacements
+
+;; (defun asdasd-ux-completion-consult-sort)
+;; (advice-add 'consult-yank-pop :around #'asdasd-async-shell-command-advice)
+
 
 (use-package consult
   ;; :config ;; (defun asdasd-vertico-consult-hide-comments ()
@@ -22,6 +28,7 @@
   ;; ("M-s s" . isearch-forward)
   ;; ("M-s r" . isearch-backward)
   ("C-s i" . isearch-forward)
+  ("C-s I" . isearch-backward)
   ("C-s r" . isearch-forward-regexp)
   ("C-s k" . consult-line)
   ("C-s K" . consult-line-multi)

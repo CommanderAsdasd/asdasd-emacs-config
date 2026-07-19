@@ -13,7 +13,7 @@
   (add-hook 'yaml-ts-mode-hook #'outline-indent-minor-mode))
 
 (use-package comint
-  :type built-in
-  )
+  :straight (:type built-in))
+
 
 (provide 'asdasd-code)

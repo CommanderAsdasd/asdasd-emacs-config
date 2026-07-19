@@ -27,3 +27,18 @@
   (ansi-color-for-compilation-mode t "Расцветка буфера *compile*")
   :hook
   (compilation-filter . ansi-color-compilation-filter))
+
+(defun walk-notify ()
+  (w32-notification-notify
+		    :title "Have a walk"
+		    :body "10 circles"
+		    :urgency 'high))
+
+(defvar walk-notify-timer
+  (run-at-time "1 sec" 1 #'walk-notify))
+
+(cancel-timer walk-notify-timer)
+
+
+
+(provide 'asdasd-ui)

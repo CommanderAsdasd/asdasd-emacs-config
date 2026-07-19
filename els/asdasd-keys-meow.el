@@ -1,4 +1,5 @@
-(asdasd-ux-config-load '("asdasd-ux-keys-homerow.el" "asdasd-ui-cursor.el"))
+(require 'asdasd-ux-keys-homerow)
+(require 'asdasd-ui-cursor)
 
 (defun asdasd-keys-meow-reset-compare-winwows ()
   "reset positions and compare"
@@ -14,27 +15,21 @@
     (if bindings
         (mapconcat 'key-description bindings " or ")
       "No bindings found.")))
-
  
+(add-hook 'god-local-mode-hook 'asdasd-keys-meow-swtich-global-mode)
 
+(defun asdasd-keys-meow-global-mode-off ()
+  (meow-global-mode 0)
+  (asdasd-ui-cursor-meow-mode-check))
 
+(defun asdasd-keys-meow-swtich-global-mode ()
+  (meow-global-mode (if meow-global-mode 0 1)))
 
 (defun asdasd-keys-meow-switch-emacs-mode ()
   (interactive)
-  (meow-global-mode (if meow-global-mode 0 1))
+  (asdasd-keys-meow-swtich-global-mode)
   (asdasd-ui-cursor-meow-mode-check)
   (message "%s: %s" (symbol-name 'meow-global-mode) meow-global-mode))
-
-(defun asdasd-keys-meow-cursor-mode-check (&optional buffer1 buffer2)
-  (cond
-   ((eq meow-insert-mode t) (set-cursor-color "green"))
-   ((eq (or meow-normal-mode meow-motion-mode) t) (set-cursor-color "red"))
-   ((eq (and (meow-normal-mode-p) (meow-insert-mode-p)) nil) (set-cursor-color "blue")))
-  ;; (if
-  ;;   (if (and (eq meow-normal-mode nil)  (eq meow-insert-mode nil))
-  ;;     ))
-  )
-
 
 
 (require 'asdasd-ux-keys)
@@ -43,18 +38,19 @@
 (defun asdasd-keys-meow-switch-insert-mode ()
   ""
   (interactive)
-  (if (meow-insert-mode-p) (meow-insert-exit) (meow-insert))
-  )
+  (if (meow-insert-mode-p) (meow-insert-exit) (meow-insert)))
+
 
 
 (use-package meow
   ;; :straight (:host github :repo "meow-edit/meow")
   :demand t
-  :init (setq meow--kbd-delete-char "C-S-l")
-  (add-to-list 'meow-mode-state-list '(minibuffer-mode . normal))
+  :init
   :bind*
   ("C-M-S-j" . asdasd-keys-meow-switch-emacs-mode)
   ("C-S-j" .  asdasd-keys-meow-switch-insert-mode)
+  ("S-SPC" .  asdasd-keys-meow-switch-insert-mode)
+  ("C-S-SPC" .  asdasd-keys-meow-switch-emacs-mode)
   :custom
   (meow-use-clipboard t)
   ;; (meow--kbd-delete-char "C-S-l")
@@ -62,8 +58,10 @@
   (meow-cheatsheet-layout meow-cheatsheet-layout-qwerty)
 
   :config
+  (setq meow--kbd-delete-char "C-S-l")
+  (add-to-list 'meow-mode-state-list '(minibuffer-mode . normal))
   (meow-global-mode 1)
-  (add-hook 'meow-switch-state-hook 'asdasd-keys-meow-cursor-mode-check)
+  (add-hook 'meow-switch-state-hook 'asdasd-ui-cursor-meow-mode-check)
   (meow-leader-define-key
    ;; SPC j/k will run the original command in MOTION state.
    '("j" . "H-j")
@@ -109,7 +107,7 @@
    '("e" . meow-next-word)
    '("e" . meow-next-symbol)
    '("f" . meow-find)
-   '("g" . meow-quit)
+   '("g" . execute-extended-command)
    '("j" . highlight-symbol-at-point)
    '("J" . unhighlight-regexp)
    '("i" . avy-goto-char-timer)
@@ -159,6 +157,7 @@
    '("h" . help-command)
    )
   (meow-normal-define-key
+   
    '("0" . meow-expand-0)
    '("9" . meow-expand-9)
    '("8" . meow-expand-8)
@@ -186,7 +185,7 @@
    '("e" . meow-next-symbol)
    '("f" . meow-find)
    ;; '("f" . avy-goto-char-timer)
-   '("g" . meow-quit)
+   '("g" . execute-extended-command)
    '("j" . highlight-symbol-at-point)
    '("J" . unhighlight-regexp)
    '("i" . avy-goto-char-timer)
@@ -200,7 +199,8 @@
    `(,asd-homerow-down-s . meow-next-expand)
    `("P" . meow-prev-expand)
    `("\"" . meow-right-expand)
-   '("m" . meow-join)
+   '("M" . meow-join)
+   '("m" . (lambda () (interactive)(setq unread-command-events (listify-key-sequence "\C-m"))))
    '("n" . meow-search)
    '("N" . meow-pop-search)
    '("z" . meow-yank)
@@ -233,11 +233,25 @@
    '("|" . self-insert-command)
    '("`" . compare-windows)
    '("~" . asdasd-keys-meow-reset-compare-winwows)
-   '("(" . insert-parentheses)
-   '(")" . (lambda () (interactive)(insert ")")))
+   ;; '("(" . insert-parentheses)
+   ;; '(")" . (lambda () (interactive)(insert ")")))
+   '("(" . (lambda () (interactive)(meow-find -1 ?\()))
+   '(")" . (lambda () (interactive)(meow-find 0 ?\))))
    '("h" . help-command)
    '("@" . (lambda () (interactive) (self-insert-command 1 ?\")))
-   )
-  )
+   '("}"  . meow-page-up)
+   '("{"  . meow-page-down))
+  ;; (defvar asdasd-keys-meow-python-e-map (make-sparse-keymap))
+  ;; (defvar my-e-prefix (let ((map (make-sparse-keymap))) map))
+  (add-hook 'python-mode-hook '(lambda ()
+                                   (defvar my-e-prefix (let ((map (make-sparse-keymap))) map))
+                                   (define-key my-e-prefix (kbd "e") #'python-shell-send-region))
+                                   (meow-normal-define-key
+                                    '("e" . my-e-prefix))))
+
+
+  ;; :bind* (:map meow-normal-state-keymap
+  ;;             ("ee" .  python-shell-send-region))
+  
 
 (provide 'asdasd-keys-meow)

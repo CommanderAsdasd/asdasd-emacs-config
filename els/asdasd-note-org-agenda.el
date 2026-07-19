@@ -1,4 +1,5 @@
 (require 'asdasd-note-org-node)
+(require 'asdasd-emacs-littering)
 
 (use-package org
   :custom (org-agenda-sorting-strategy '((agenda time-down habit-down urgency-down category-keep)
@@ -12,8 +13,11 @@
   )
 
 
+;; (defun asdasd-note-org-agenda-)
+
 (use-package org-agenda-files-track
-  :init (defun my/org-agenda-files-track-init ()
+  
+  :init (defun asdasd-note-org-agenda-files-track-init ()
           "(Re)initialize dynamic agenda files.
 
 This can take a long time, so it is recommended to run this only

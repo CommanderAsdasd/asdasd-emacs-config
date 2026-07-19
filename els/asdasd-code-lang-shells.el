@@ -33,8 +33,11 @@
 
 (defun asdasd-async-shell-command-advice (args)
   "Add date and command to output buffer name"
-  (setf (nth 1 args) (concat (format-time-string "[%Y-%m-%d %H:%M:%S] ") (or (nth 1 args) shell-command-buffer-name-async) " $ " (nth 0 args)))
-  args)
+  (if (> (length args) 1)
+      (setf (nth 1 args) (concat (format-time-string "[%Y-%m-%d %H:%M:%S] ") (or (nth 1 args) shell-command-buffer-name-async) " $ " (nth 0 args)))
+    )
+  args
+  )
 
 (advice-add 'async-shell-command :filter-args #'asdasd-async-shell-command-advice)
 
@@ -66,6 +69,6 @@
 (use-package project-shells)
 (use-package shellcop)
 
- 
+;; (use-package tmux-pane) 
 
 (provide 'asdasd-code-lang-shells)

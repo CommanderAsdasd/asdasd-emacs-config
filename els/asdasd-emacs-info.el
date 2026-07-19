@@ -5,6 +5,10 @@
 ;;   :config (info-rename-buffer-mode)
 ;;   )
 
+(use-package info
+  :straight (:type built-in)
+  :config (add-to-list 'Info-directory-list "d:/git/sicp-info/."))
+
 (defun info-multiple ()
   (rename-buffer
    (format "*info %s*"

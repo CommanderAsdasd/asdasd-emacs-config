@@ -20,8 +20,10 @@
 (use-package pipenv
   :config )
 
-;; (use-package elpy)
+(use-package elpy)
 
 
 (use-package poetry
   :config )
+
+(use-package python-refactor)

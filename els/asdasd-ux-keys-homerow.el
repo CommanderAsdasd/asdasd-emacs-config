@@ -46,3 +46,5 @@
       mcshomerow-D (concat "M-" cshomerow-D)
       mcshomerow-U (concat "M-" cshomerow-U)
       mcshomerow-R (concat "M-" cshomerow-R))
+
+(provide 'asdasd-ux-keys-homerow)

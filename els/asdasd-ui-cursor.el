@@ -1,30 +1,15 @@
-(defun asdasd-insert-mode-cursor ()
-  (set-cursor-color "green")
-  )
+(defcustom asdasd-ui-cursor-meow-insert-mode-color "red" "insert mode cursor color")
+(defcustom asdasd-ui-cursor-meow-normal-mode-color "purple" "normal mode cursor color")
+(defcustom asdasd-ui-cursor-meow-emacs-mode-color "blue" "normal mode cursor color")
 
-(defun asdasd-normal-mode-cursor ()
-  (set-cursor-color "red")
-  )
-
-
-
-
- 
-
- 
 
 (defun asdasd-ui-cursor-meow-mode-check (&optional buffer1 buffer2)
   (cond
-    ((eq meow-insert-mode t) (asdasd-insert-mode-cursor))
-    ((eq (or meow-normal-mode meow-motion-mode) t) (asdasd-normal-mode-cursor))
-    ((eq (and (meow-normal-mode-p) (meow-insert-mode-p)) nil) (set-cursor-color "blue")))
-  ;; (if
-  ;;   (if (and (eq meow-normal-mode nil)  (eq meow-insert-mode nil))
-  ;;     ))
-  )
+   ((eq meow-insert-mode t) (set-cursor-color asdasd-ui-cursor-meow-insert-mode-color))
+   ((eq (or meow-normal-mode meow-motion-mode) t) (set-cursor-color asdasd-ui-cursor-meow-normal-mode-color))
+   ((eq (and (meow-normal-mode-p) (meow-insert-mode-p)) nil) (set-cursor-color asdasd-ui-cursor-meow-emacs-mode-color))))
 
 
- 
 
 (use-package emacs
   :config

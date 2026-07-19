@@ -11,21 +11,19 @@
 
   (setf (alist-get ?H avy-dispatch-alist) 'avy-action-helpful)
   :custom (avy-timeout-seconds .6)
-  (avy-keys '(107 111 112 39)
-            ;; (avy-keys '(107 111 112 39 105 106 108 59 91)
-            )
+  (avy-keys '(97 119 101 102 107 111 112 39))
+  ;
+  (avy-style 'at)
+
   :bind*
   ("M-I" . avy-goto-char-timer))
 
+(use-package ace-window
+  :custom (aw-keys '(?k ?o ?p ?'))
+  :bind* ("C-<tab>" . 'ace-window)
+  ("C-S-<tab>" . ace-swap-window))
 
 (use-package avy-zap)
-
-(use-package ace-window
-  :custom (aw-keys '(?o ?p ?k ?'))
-  :bind
-  ("C-<tab>" . avy-goto-word-1)
-  ("C-S-<tab>" . ace-window)
-  )
 
 (use-package link-hint
   :bind

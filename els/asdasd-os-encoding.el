@@ -18,23 +18,57 @@
   (interactive)
   (message (mapconcat 'symbol-name (detect-coding-string (buffer-substring (region-beginning) (region-end))) " ")))
 
-
-(use-package emacs
-  :custom
-  ;; (coding-system-for-read 'utf-8) ; whithout it doesn't read cyrillic well
+(defun asdasd-os-encoding-enforce-non-utf-8 ()
+  "set of encodings somewhat working with windows utf-8 support off"
+  (interactive)
+    ;; (coding-system-for-read 'utf-8) ; whithout it doesn't read cyrillic well
   ;; (coding-system-for-write 'utf-8)
-  ;; (default-process-coding-system '(utf-8-dos . utf-8-dos))
   (default-process-coding-system '(utf-8-dos . utf-8-dos))
+  ;; (default-process-coding-system '(cp1251-dos . cp1251-dos))
   (buffer-file-coding-system-explicit '(utf-8 . utf-8))
+  (coding-system-for-read  'cp866-dos)
+  (coding-system-for-write 'cp1251-dos)
   :config
   ;; (setq default-process-coding-system '(utf-8 . utf-8)) ;
   ;; (set-buffer-process-coding-system 'nil 'nil)
   
-  (w32-set-system-coding-system 'utf-8-dos)
+  (when (eq system-type 'windows-nt)
+    (w32-set-system-coding-system 'cp1251))
+
   (prefer-coding-system 'utf-8-dos)
   (set-default-coding-systems 'utf-8-dos)
   ;; (set-terminal-coding-system 'nil)
   ;; (set-keyboard-coding-system 'nil)
+  )
+
+(defun asdasd-os-encoding-enforce-utf-8 ()
+  "set of encodings somewhat working with windows utf-8 support on"
+  (interactive)
+  ;; (coding-system-for-read 'utf-8) ; whithout it doesn't read cyrillic well
+  ;; (coding-system-for-write 'utf-8)
+  (setq default-process-coding-system '(utf-8-dos . utf-8-dos)
+        buffer-file-coding-system-explicit '(utf-8 . utf-8)
+        coding-system-for-read  'utf-8-dos
+        coding-system-for-write 'utf-8-dos)
+  ;; (default-process-coding-system '(cp1251-dos . cp1251-dos))
+  
+  ;; (setq default-process-coding-system '(utf-8 . utf-8)) ;
+  ;; (set-buffer-process-coding-system 'nil 'nil)
+  
+  (when (eq system-type 'windows-nt)
+    (w32-set-system-coding-system 'utf-8-unix))
+
+  (prefer-coding-system 'utf-8-dos)
+  (set-default-coding-systems 'utf-8-dos)
+  ;; (set-terminal-coding-system 'nil)
+  ;; (set-keyboard-coding-system 'nil)
+  )
+
+
+(use-package emacs
+
+  :init
+  (asdasd-os-encoding-enforce-utf-8)
   
   ;; backwards compatibility as default-buffer-file-coding-system
   ;; is deprecated in 23.2.

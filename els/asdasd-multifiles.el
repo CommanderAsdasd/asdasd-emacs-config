@@ -18,7 +18,7 @@
 
 (use-package chunk-edit
   :straight (mirror-text :host github :repo "vkazanov/chunk-edit")
-  :bind (("C-c n" . chunk-edit-insert-region)
-         :map embark-org-src-block-map ("m" . (lambda () (interactive)
-j                                                (chunk-edit-insert-region))))
-  )
+  :bind (("C-c C-'" . chunk-edit-insert-region)
+         (:map embark-org-src-block-map ("m" . chunk-edit--insert-region))
+         (:map embark-buffer-map ("m" . chunk-edit--insert-region))))
+

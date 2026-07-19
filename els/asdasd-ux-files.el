@@ -6,7 +6,7 @@
 ;;          (new-name (read-file-name "new name: " nil old-name)))
 ;;     (when (not (equal old-name new-name))
 ;;       (rename-file old-name new-name t)
-;;       (set-visited-file-name new-name t t))))
+;;       (set-visied-file-name new-name t t))))
 
 ;; dired-do-rename
 ;; (defun asdasd-dired-move-marked-files ()
@@ -28,7 +28,7 @@
 (use-package emacs
   :preface (require 'dired)
   :bind 
-  ("C-c p f" . find-file-at-point)
+  ("C-c p f" . ffap)
   (:map dired-mode-map ("C-c C-m" . my-dired-open-marked-files))
   :custom (save-buffer-coding-system 'utf-8)
   :config

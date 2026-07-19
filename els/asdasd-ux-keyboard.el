@@ -9,4 +9,4 @@
 ;;   (add-hook 'focus-in-hook #'sis-set-english))
 
 (defvar asdasd-ux-keyboard-layout-eng '(1033 . 1033))
-(add-hook 'focus-in-hook '(lambda () (w32-set-keyboard-layout asdasd-ux-keyboard-layout-eng)))
+;; (if () (add-hook 'focus-in-hook '(lambda () (w32-set-keyboard-layout asdasd-ux-keyboard-layout-eng))))

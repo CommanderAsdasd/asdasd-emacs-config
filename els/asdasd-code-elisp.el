@@ -33,8 +33,11 @@
                              (string-prefix-p prefix (symbol-name symbol)))
                     (push symbol name-functions))))
       name-functions))
+  :config (delete-selection-mode 1)
+  :custom (max-lisp-eval-depth 160000)
   :bind
   ("C-c e r" . 'raise-sexp)
+  ("C-M-SPC" . 'mark-sexp)
   ("C-c e b" . elisp-eval-region-or-buffer)
   ("C-c e d" . delete-selection-mode)
   ("C-c e i" . indent-pp-sexp)
@@ -42,14 +45,25 @@
   ("C-x C-g" . eval-defun)
   ("C-x C-y" . elisp-eval-region-or-buffer))
 
+(defun asdasd-code-elisp-lispy-tick-or-quote ()
+  (interactive)
+  (if (region-active-p) (lispy-tick current-prefix-arg) (insert "'")))
 
 (use-package lispy
+  :config (dotimes (i 10)
+            (define-key lispy-mode-map (kbd (format "C-%d" i)) nil))
+  :custom (lispy-avy-keys '(107 111 112 39))
+  :hook (emacs-lisp-mode . lispy-mode)
   :bind (:map lispy-mode-map-special
+              ("\\". self-insert-command)
+              '("j" . asdasd-code-elisp-lispy-tick-or-quote)
               ("k" . special-lispy-left)
               ("'" . special-lispy-right)
               ("o" . special-lispy-down)
               ("p" . special-lispy-up)
-              ("l" . special-lispy-flow)))
+              ("l" . special-lispy-flow))
+  (:map lispy-mode-map
+        ("C-1" . nil)))
 
 (use-package inspector
   :config)
@@ -64,5 +78,14 @@
   :config )
 
 (use-package ert)
+
+;; refactor
+(use-package emr)
+
+(use-package refactor)
+
+(use-package doctest)
+
+(use-package aggressive-indent)
 
 (provide 'asdasd-code-elisp)

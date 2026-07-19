@@ -1,4 +1,7 @@
+
 (use-package yasnippet
+  :custom  (yas-snippet-dirs '("c:/Users/asdasd/AppData/Roaming/.emacs.d/snippets"
+                               ))
   :config (yas-global-mode))
 
 (use-package yasnippet-snippets
@@ -9,4 +12,3 @@
   :config
   (add-to-list 'completion-at-point-functions #'yasnippet-capf)
   )
-

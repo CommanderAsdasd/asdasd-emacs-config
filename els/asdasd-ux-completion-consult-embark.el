@@ -6,8 +6,8 @@
 ;; (defun asdasd-embark-)
 
 (defun asdasd-embark-setq-local (variable)
-  "set local value for VARIABLE"(
-                                 (make-variable-buffer-local (intern variable)))
+  "set local value for VARIABLE"
+  (make-variable-buffer-local (intern (substring-no-properties variable)))
   (set-variable
    variable
    (read-string "set local value: " variable)))
@@ -38,11 +38,7 @@
     (org-node-tag-add-here (org-node--read-tags))))
   
 
-;; (defun asdasd-embark-ffmepg-convert-to-mp3 (object)
-;;   "object at point to mp3"
-;;   (interactive "P")
-;;   (start-process-shell-command "ffmpeg" (concat "*" (compile-time-function-name) "*")  (format "-i %s -o %s.mp3" (object))))
-  
+
 (defun asdasd-embark-org-copy-heading-as-kill ()
   "Copy org heading text without the leading stars into the kill ring.
 Works like `embark-copy-as-kill' but cleans the heading first."
@@ -58,7 +54,7 @@ Works like `embark-copy-as-kill' but cleans the heading first."
   )
 
 (defun asdasd-embark-os-file-manager-here (file)
-  "executes windows file manager command for FILE"
+  "open exporer and highlight FILE"
   (let* ((truename (file-truename file))
          (path (string-replace " " "^ " (replace-regexp-in-string "/" "\\\\" truename)))
          ;; (command (concat (format "set P=\"%s\"" path) "^
@@ -98,6 +94,7 @@ Works like `embark-copy-as-kill' but cleans the heading first."
         ;; ("p" . asdasd-ux-media-embark-add-to-vlc-playlist)
         ("\"" . asdasd-ux-media-embark-ffmpeg-convert))
   (:map embark-region-map
+        ("x" . embark-open-externally)
         ("z" . asdasd-embark-everything)
         ("Q" . asdasd-embark-os-file-manager-here)
         ("p" . asdasd-ux-media-embark-add-to-vlc-playlist)

@@ -8,8 +8,7 @@
   (winner-mode)
   :bind*
   ("M-O" . 'winner-undo)
-  ("M-P" . 'winner-redo) 
-  )
+  ("M-P" . 'winner-redo))
 
 (defun slide-buffer (dir)
     "Move current buffer into window at direction DIR.
@@ -80,8 +79,8 @@ DIR is handled as by `windmove-other-window-loc'."
 
 (use-package es-windows)
 
-(use-package centered-window
-  :config (centered-window-mode))
+;; (use-package centered-window
+;;   :config (centered-window-mode))
 
 (defun asdasd-ux-window-split-and-follow (&optional arg)
   ""

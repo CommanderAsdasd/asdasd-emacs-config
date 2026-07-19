@@ -1,10 +1,16 @@
 ;; (use-package w32-browser)
 (require 'asdasd-emacs-api)
 
+(defun asdasd-os-win-cygpath-to-windows (path)
+  (interactive "FPath:")
+  (kill-new (shell-command-to-string (format "cygpath -w \"%s\"" path))))
+
 (defun asdasd-os-win-wsl-p ()
   "is running on WSL"
   (cond ((getenv "WSLENV")
          t)))
+
+(defcustom powershell-location-of-exe "c:/Windows/WinSxS/amd64_microsoft-windows-powershell-exe_31bf3856ad364e35_10.0.22621.3085_none_492e8ee57da24e0e/powershell.exe" "")
 
 (defun asdasd-os-win-set-scale (scale)
   ""
@@ -33,9 +39,13 @@ Set-Scaling -scaling %s
     (start-process-shell-command (compile-time-function-name) (compile-time-function-name) (format command scale)))
   )
 
-
 (use-package emacs
-  :custom (visible-bell 1))
+  :custom
+  (visible-bell 1)
+  :config
+  :bind
+  ("C-c C-w s" . asdasd-os-win-set-scale))
+
 
 (use-package dos-w32
   :straight nil

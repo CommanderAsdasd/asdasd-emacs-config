@@ -1,6 +1,3 @@
-
-
-
 ;; (straight-use-package
 ;;  `(org
 ;;    :type git
@@ -17,9 +14,16 @@
 ;;    :files (:defaults "lisp/*.el"
 ;;                      "contrib/lisp/*.el")))
 
+(defun asdasd-note-org-open-link-at-point ()
+  (interactive)
+  (org-link-open (org-element-link-parser)))
 
+(defun asdasd-note-org-insert-org-link-on-file (file)
+  "insert [[file://FILE]]"
+  (insert (format "[[file://%s]]" file)))
 
 (use-package org
+   :bind 
    :straight (:type built-in)
    :preface (defun asdasd-note-org-insert-subheading-after ()
               "skips metadata and org-insert-subheading"
@@ -38,7 +42,7 @@
    (defun asdasd-note-org-occur-src ()
      "occur only src blocks"
      (interactive)
-     (org-occur "src"))
+     (org-occur "#\\+begin"))
    
    :custom
    (org-cycle-separator-lines 0)
@@ -57,11 +61,13 @@
    (org-indent-indentation-per-level 2)
    (org-fontify-done-headline t)
    (org-refile-targets '((nil :maxlevel . 10)))
-   (org-timestamp-formats "<%Y-%m-%d %a %H:%M>")
+   (org-timestamp-formats '("<%Y-%m-%d>" . "<%Y-%m-%d %a %H:%M>"))
    :bind*
+   (:map embark-file-map ("O" . asdasd-note-org-insert-org-link-on-file))
    ;; (:repeat-map org-mode-repeat-map
    ;;      ("o" . org-babel-next-src-block)
    ;;      ("p" . org-babel-previous-src-block))
+   ("C-c o k" . org-capture)
    ("C-c o l s" . org-store-link)
    (:map org-mode-map
          ("S-RET" . org-insert-heading-respect-content)
@@ -69,6 +75,8 @@
          ("C-c o g h" . consult-org-heading)
          ("C-c o o" . org-occur)
          ("C-c o s" . asdasd-note-org-occur-src)
+         ("C-c o b h" . org-fold-hide-block-all)
+         ("C-c o b s" . org-fold-show-block-all)
          ("C-c o h" . org-fold-hide-sublevels)
          ("M-s M-m" . asdasd-note-org-insert-subheading-safe)
          ("M-s M-b" . org-metaleft)
@@ -176,3 +184,7 @@
 
 (use-package org-remark
   )
+
+(use-package org-timeblock)
+
+(provide 'asdasd-note-org)

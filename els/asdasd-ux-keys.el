@@ -2,8 +2,21 @@
   "Prints out the key sequence entered by the user."
   (interactive)
   (let* ((key-seq (read-key-sequence "Enter key sequence: " nil nil))
-         (keys (string-join (mapcar 'key-description (split-string (key-description key-seq))) " ")))
-    (insert (string-join keys " "))))
+         (keys (key-description key-seq)))
+    (insert keys)))
+
+
+(defun asd-ux-keys-read-key-command-name ()
+  (let* ((key-seq (read-key-sequence "Command name for key sequence: " nil nil)))
+    (symbol-name (lookup-key (current-global-map) key-seq))))
+
+
+(defun asdasd-ux-keys-insert-bound-command-name ()
+  "Inserts the command name bound to the entered key sequence."
+  (interactive)
+  (insert (asd-ux-keys-read-key-command-name)))
+
+
 
 (setq asd-homerow-left "k")
 (setq asd-homerow-down "o")
@@ -36,6 +49,7 @@
 (define-key function-key-map [?\M-s] nil)
 (define-key key-translation-map (kbd "C-g") (kbd "C-q"))
 (define-key key-translation-map (kbd "C-q") (kbd "C-g"))
+(define-key key-translation-map (kbd "S-SPC") (kbd "C-g"))
 (define-key key-translation-map (kbd "C-S-d") (kbd "DEL"))
  
 ;; * homerow
@@ -44,7 +58,7 @@
 (define-key key-translation-map (kbd "C-k") (kbd "C-b"))
 (define-key key-translation-map (kbd "C-f") (kbd "C-k")) ; mnemonic: flush-line
 (define-key key-translation-map (kbd "C-'") (kbd "C-f"))
-(define-key key-translation-map (kbd "C-§") (kbd "C-f"));
+(define-key key-translation-map (kbd "C-'") (kbd "C-f"));
 (define-key key-translation-map (kbd "C-b") (kbd "C-o")) ; mnemonic: before-line
 (define-key key-translation-map (kbd "C-o") (kbd "C-n")) ;
 (define-key key-translation-map (kbd "C-n") (kbd "C-'")) ;
@@ -66,7 +80,7 @@
 (define-key key-translation-map (kbd "C-M-n") (kbd "C-M-'"))
  
 ;; (define-key key-translation-map (kbd "C-M-h") (kbd "C-M-h"))
- 
+
  
 (defun asdasd-ux-keys-copy-keybind-as-kill ()
   "Kill-new out the key sequence entered by the user."
@@ -92,14 +106,15 @@ If KEY-SEQUENCE is omitted, prompt for one."
  
 
 (use-package emacs
+  :straight nil
   :bind*
   ;; ("C-;" . next-line)
   ;; ("C-'" . previous-line)
   ;; ("C-l" . backward-char)
   ;; ("C-\\" . forward-char)            ;
   ;; ("M-[" . next-history-element)
-  ;; ("С-|" . undo-redo)
-  ;; ("С-\\" . undo)
+  ;; ("C-|" . undo-redo)
+  ;; ("C-\\" . undo)
   ("C-/" . undo)         ;
   ;; ("<return>" . help-command) 
   ("C-S-j" .  meow-insert-exit)
@@ -115,8 +130,12 @@ If KEY-SEQUENCE is omitted, prompt for one."
   ("C-M-S-l" . kill-whole-line)
   ("C-S-f" . kill-whole-line)
   ("M-Q" . async-shell-command)
+  ("<insert>" . clipboard-yank)
+  ("DEL" . delete-backward-char)
   (:map help-map
-  ("h" . asd-ux-keys-insert-key-sequence))
+        ("h" . asd-ux-keys-insert-key-sequence)
+        ("H" . asdasd-ux-keys-insert-bound-command-name)
+        )
   ;; ("C-")-
   ;; :map minibuffer-mode-map
   ;;                               ("C-c C-c" . keyboard-quit);

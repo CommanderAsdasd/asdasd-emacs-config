@@ -18,7 +18,7 @@
 (use-package pdf-tools
   :straight ;; (:host github :repo "vedang/pdf-tools")
   (:host github :repo "legends2k/pdf-tools")
-  :config (pdf-tools-install))
+  :config)
 
 (use-package org-noter)
 

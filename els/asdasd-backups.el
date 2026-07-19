@@ -1,11 +1,12 @@
 (use-package emacs
+  :demand
   :custom (backup-directory-alist '(("." . "~/MyEmacsBackups/")))
-           (auto-save-visited-mode t)
-           (auto-save-file-name-transforms
-            `((".*" "~/MyEmacsBackups/" t)))
-           (kept-new-versions 10)
-           (kept-old-versions 10)
-           (version-control t))
+  (auto-save-visited-mode t)
+  (auto-save-file-name-transforms
+   `((".*" "~/MyEmacsBackups/" t)))
+  (kept-new-versions 9999)
+  (kept-old-versions 0)
+  (version-control t))
 
 ;; (use-package backup)
 

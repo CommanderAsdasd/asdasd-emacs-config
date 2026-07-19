@@ -8,7 +8,13 @@
   )
 
 (use-package lsp-pyright
-  :config )
+  :ensure t
+  :custom (lsp-pyright-langserver-command "pyright") ;; or basedpyright
+  :hook (python-mode . (lambda ()
+                          (require 'lsp-pyright)
+                          (lsp))))  ; or lsp-deferred
+;; (use-package lsp-pyright
+;;   :config )
 
 (use-package consult-lsp
   :config )

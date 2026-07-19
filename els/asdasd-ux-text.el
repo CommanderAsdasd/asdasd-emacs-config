@@ -1,3 +1,26 @@
+(defun asdasd-ux-text-obfuscate-tokens ()
+  "randomly change letter to letter and number to number in selected region, preserving structure of token"
+  (interactive)
+  (let ((start (region-beginning))
+        (end (region-end))
+        (result ""))
+    (save-excursion
+      (goto-char start)
+      (while (< (point) end)
+        (let ((char (char-to-string (char-after))))
+          (cond
+           ((and (>= (char-after) ?a) (<= (char-after) ?z))
+            (setq result (concat result (char-to-string (+ ?a (random 26))))))
+           ((and (>= (char-after) ?A) (<= (char-after) ?Z))
+            (setq result (concat result (char-to-string (+ ?A (random 26))))))
+           ((and (>= (char-after) ?0) (<= (char-after) ?9))
+            (setq result (concat result (char-to-string (+ ?0 (random 10))))))
+           (t
+            (setq result (concat result char))))
+          (forward-char)))
+      (delete-region start end)
+      (insert result))))
+
 (defun asdasd-ux-text-increment-number-at-point ()
   "Increment the number at point by 1."
   (interactive)
@@ -41,7 +64,9 @@
 ;; (defun asdasd-ux-keys-copy-keybind-as-kill ()
 ;;   )
 
-
+(defun asdasd-ux-text-split-on-substring (substring)
+  (interactive "MSplit on:\n")
+  (replace-string substring (concat (if current-prefix-arg nil substring) "\n") nil (region-beginning) (region-end)))
 
 (defun asdasd-ux-text-flush-blank-lines ()
   ""
@@ -56,19 +81,30 @@
     (while (re-search-forward regexp nil t)
       (funcall action))))
 
+(defun asdasd-ux-text-ffap-region-dwim ()
+  "if region is active finds file from it"
+  (interactive)
+  (if (use-region-p)
+      (find-file (buffer-substring-no-properties (region-beginning) (region-end)))
+      (ffap)))
+
 (use-package emacs
   :bind*
+  ("M-J" . join-line)
+  ("M-W" . asdasd-ux-text-copy-to-other-window)
   ("C-c p U" . thing-copy-url)
   ("C-c p u" . browse-url-at-point)
-  ("C-c p f" . find-file-at-point)
+  ("C-c p f" . asdasd-ux-text-ffap-region-dwim)
   ("C-c p F" . browse-url-of-file)
+  ("C-x x v" . visual-line-mode)
   ("C-;" . comment-line)
   ("C-M-;" . whole-line-or-region-comment-dwim)
   ("C-M-S-d" . backward-kill-sexp)
-  (:map isearch-(message "message" format-args)ode-map ("C-S-w" . kill-isearch-match)
+  ("C-c C-o" . fixup-whitespace)
+  (:map isearch-mode-map ("C-S-w" . kill-isearch-match)
         ("M-S-w" . copy-isearch-match))
-  :config
-  (default-input-method "russian-computer")
+  :custom
+  (default-input-method 'russian-computer)
   (custom-require-spaces nil)
   (bidi-paragraph-direction 'left-to-right)
   (bidi-inhibit-bpa t)
@@ -77,8 +113,8 @@
   
   :config (electric-pair-mode t)
   (delete-selection-mode 1)
-  (setq-default buffer-file-coding-system 'utf-8-unix)
-  :custom (default-input-method 'russian-computer))
+  (setq-default buffer-file-coding-system 'utf-8-unix))
+
 
 
 
@@ -118,4 +154,7 @@
 ;;   :preface (add-to-list 'load-path (expand-file-name "thing-edit" user-packages))
 ;;   :bind* ("M-W" . thing-copy-to-line-end)
 ;;   )
+
+(use-package keyboard-converter)
+
 (provide 'asdasd-ux-text)

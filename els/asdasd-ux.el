@@ -1,4 +1,5 @@
 (use-package reverse-im
+  :custom (reverse-im-input-methods '("russian-computer")) 
   :config (reverse-im-mode))
 
 (use-package which-key
@@ -35,3 +36,6 @@
 
 (use-package inhibit-mouse
   :config )
+
+(use-package doc-view
+  :bind (:map doc-view-mode-map ("o" . doc-view-next-page)))
