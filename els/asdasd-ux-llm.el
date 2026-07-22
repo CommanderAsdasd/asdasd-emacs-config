@@ -16,7 +16,7 @@
         (gptel-make-openai "OpenRouter" ;Any name you want
                            :host "openrouter.ai"
                            :endpoint "/api/v1/chat/completions"
-                           :key "REDACTED"
+                           :key (shell-command-to-string "pass emacs/openrouter")
                            :models '(tencent/hy3-preview:free
                                      openai/gpt-3.5-turbo
                                      mistralai/mixtral-8x7b-instruct
