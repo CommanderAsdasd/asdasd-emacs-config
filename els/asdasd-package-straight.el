@@ -36,5 +36,7 @@
   ("C-c p v" . straight-visit-package)
   )
 
+(use-package use-package
+  :bind ("C-c p j" . use-package-jump-to-package-form))
 
 (provide 'asdasd-package-straight)

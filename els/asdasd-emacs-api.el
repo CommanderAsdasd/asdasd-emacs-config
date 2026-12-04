@@ -11,4 +11,10 @@
   (let ((keybinding (read-key-sequence "Press keys: ")))
     (insert (kbd keybinding))))
 
+(defun emacs-pid-command ()
+  "print emacs-pid"
+  (interactive)
+  (print (emacs-pid)))
+
+
 (provide 'asdasd-emacs-api)

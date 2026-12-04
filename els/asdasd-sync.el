@@ -1,10 +1,17 @@
 (require 'asdasd-code-elisp-function-name)
 
+
 ;; sync emacses across diff platforms
 
 (defcustom asdasd-sync-local-config-dir "/ctxmnt/C5405944@GLOBAL.CORP.SAP/default/C/Users/AleksandrTankovskii(/.emacs.d/" "backup emacs dir on local pc")
 (defcustom asdasd-sync-vdi-config-dir "~/.emacs.d" "emacs dir on vdi")
 (defcustom asdasd-sync-local-config-dir-ediff "~/.emacs.d.local" "dir of original local machine config")
+
+
+;; clipboard VDI sync in Sanofo
+
+
+
 
 ;; VDI legacy
 ;; TODO deprecate it to the storage
@@ -20,13 +27,18 @@
 ;; WSL git workaround
 ;; TODO fix ssh keys for win
 
-(defun asdasd-sync-wsl-emacs-d-push ()
+(defun asdasd-sync-wsl-emacs-d-push (&optional process-name buffer-name)
   (interactive)
-  (async-shell-command "wsl -e bash -c \"cd /home/leksandrankovskii/.emacs.d; git push\"" "*wsl-push*" "*wsl-push*"))
+  (let* ((process-name (if process-name process-name (format "*%s*" (compile-time-function-name))))
+        (buffer-name process-name))
+    (start-process-shell-command process-name buffer-name "wsl -e bash -c \"cd /home/leksandrankovskii/.emacs.d; git push --set-upstream origin autowork\"")))
+
 
 (defun asdasd-sync-wsl-emacs-d-fetch ()
   (interactive)
-  (async-shell-command "wsl -e bash -c \"cd /home/leksandrankovskii/.emacs.d; git fetch\"" "*wsl-push*" "*wsl-push*"))
+  (let ((process-name (format "*%s*" (compile-time-function-name)))
+        (buffer-name process-name))
+    (start-process-shell-command process-name buffer-name "wsl -e bash -c \"cd /home/leksandrankovskii/.emacs.d; git fetch\"" "*wsl-push*" "*wsl-push*")))
 
 (defun asdasd-sync-magit-ediff-compare-current-file ()
   (interactive)
@@ -54,7 +66,6 @@
   ;; (asdasd-sync-wsl-emacs-d-push)
   ;; (asdasd-sync-wsl-emacs-d-fetch)
   )
-
 
 
 (provide 'asdasd-sync)

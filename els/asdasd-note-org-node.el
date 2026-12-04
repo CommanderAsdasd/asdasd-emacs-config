@@ -3,6 +3,13 @@
 
 (defcustom asdasd-note-org-node-transclusion-nodes '() "prepared list of transcluded nodes")
 
+;; (defun org-mem-goto ()
+;;   (interactive)
+;;   (setq entry (completing-read "org-mem goto" (org-mem-all-entries)))
+;;   (cl-assert (org-mem-entry-p entry))
+;;   (find-file (org-mem-entry-file entry))
+;;   (goto-char (org-mem-entry-pos entry)))
+
 (defun asdasd-note-org-node-embark-insert (node)
   (insert (org-link-make-string (concat "id:" id) link-desc)))
 
@@ -56,6 +63,23 @@
 
 ;; useP
 
+(defun my-set-agenda-files (&rest _)
+  (setq org-agenda-files
+        (cl-loop
+         for file in (org-mem-all-files)
+         ;; Exclude *.org_archive or *archive/2025.org or similar
+         unless (string-search "archive" file)
+         when (seq-find (lambda (entry)
+                          (or (org-mem-entry-active-timestamps entry)
+                              (and (not (org-mem-entry-closed entry))
+                                   (or (org-mem-entry-todo-state entry)
+                                       (org-mem-entry-scheduled entry)
+                                       (org-mem-entry-deadline entry)))))
+                        (org-mem-entries-in file))
+         collect file)))
+
+
+
 (use-package org-mem
   :custom
   (org-mem-do-sync-with-org-id t)
@@ -63,8 +87,10 @@
   (org-mem-roamy-do-overwrite-real-db t)
   (org-roam-db-update-on-save nil)
   :config
+  ;; (add-hook 'org-mem-post-full-scan-functions #'my-set-agenda-files)
   (org-mem-updater-mode)
-  (org-mem-roamy-db-mode))
+  ;; (org-mem-roamy-db-mode)
+  )
 
 (use-package emacsql)
 

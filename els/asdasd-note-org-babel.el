@@ -89,7 +89,9 @@
 
 (use-package ob-p5js)
 
-(use-package org-rich-yank)
+(use-package org-rich-yank
+  :bind ("C-c o r" . org-rich-yank))
+
 
 (use-package ob-mermaid)
 

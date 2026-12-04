@@ -167,6 +167,7 @@
   ;; :bind ("C-c ; ;" . howm-menu)
   
   :custom
+  (org-directory howm-directory)
   (howm-date-format "%Y-%m-%d %H:%M")
   (howm-reminder-today-format "[%Y-%m-%d %H:%M]")
   (howm-keyword-file (expand-file-name ".howm-keys" howm-directory))

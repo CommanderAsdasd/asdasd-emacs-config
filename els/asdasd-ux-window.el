@@ -41,7 +41,7 @@ DIR is handled as by `windmove-other-window-loc'."
   (let ((target (windmove-find-other-window dir)))
     (if target (select-window target)
       (message "no window")
-        (asdasd-other-frame-wrapper dir))))
+      (asdasd-other-frame-wrapper dir))))
 
 
 (defun asdasd-windmove-wrapper-up () (interactive) (asdasd-windmove-wrapper 'up))

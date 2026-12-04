@@ -9,9 +9,10 @@
 
 ()
 
+
 (use-package consult
   ;; :config ;; (defun asdasd-vertico-consult-hide-comments ()
-          ;;    (consult-focus-lines (concat "" )))
+  ;;    (consult-focus-lines (concat "" )))
   :custom
   (switch-to-buffer-in-dedicated-window t)
   (isearch-pre-move-point t)
@@ -45,6 +46,7 @@
         ("M-R" . previous-matching-history-element))
 
   :config
+  (require 'consult-imenu)
   (setq completion-styles '(orderless)
         completion-category-defaults nil
         completion-category-overrides '((file (styles partial-completion))))
@@ -69,5 +71,6 @@
   "filter go results"
   (interactive)
   (consult-focus-lines #[514 "\300\301\302$\207" [consult--completion-filter-dispatch consult-location nil] 7 ("/sapmnt/home/C5405944/.cache/emacs/straight/build-31.0.50/consult/consult.elc" . 143628)] nil))
+
 
 (provide 'asdasd-ux-completion-consult)

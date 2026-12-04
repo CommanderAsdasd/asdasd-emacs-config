@@ -58,31 +58,59 @@
   (interactive)
   (denote-sequence-new-child (format "%d" asdasd-note-denote-temp-sequence-number)))
 
+(defun asdasd-note-denote-completing-read-files (prompt initial)
+       (completing-read prompt (denote-sequence-get-all-files) nil nil initial))
+
 (defun asdasd-note-denote-sequence-find ()
-  "find any file under howm-directory"
+  "Find any file under howm-directory, sorted by Denote sequence."
   (interactive)
   (find-file
-   (let ((vertico-sort-override-function 'denote-sequence-sort-files))
-     (completing-read "denote-sequence" (denote-sequence-get-all-files) nil nil (format "===%s" (or current-prefix-arg ""))))
-   ;; (completing-read "howm note: " (directory-files-recursively denote-directory "\.org\\|\.md") nil nil (format "===" denote-sequence-alphanumeric-regexp))
-   ))
+   (minibuffer-with-setup-hook
+       (lambda ()
+         (setq-local vertico-sort-override-function #'denote-sequence-sort-files))
+     (asdasd-note-denote-completing-read-files
+      "denote file:"
+      (format "===%s" (if (and buffer-file-name (denote-file-is-note-p buffer-file-name))
+                         (denote-retrieve-filename-signature buffer-file-name)
+                       ""))))))
 
 (defun asdasd-note-denote-sequence-embark-multifile (candidate)
   "add CANDIDATE to multifile"
   (asdasd-multifile-mirror-file candidate))
 
+(defun asdasd-note-denote-sequence-reparent-from-temp-to-permanent (&optional from to)
+  (interactive (let* ((from (asdasd-note-denote-completing-read-files "reparent file:" "===2"))
+                      (to (asdasd-note-denote-completing-read-files (format "reparent %s to:" from) "!===2")))
+                 (list from to)))
+  (denote-sequence-reparent-recursive from to))
+
+(defvar asdasd-note-denote-mass-reparent-parent nil "where to reparent")
+
+(defun asdasd-note-denote-mass-reparent-pick-parent (file)
+  "pick parent for reparenting"
+  (interactive (list (asdasd-note-denote-completing-read-files "parent:" nil)))
+  (setq asdasd-note-denote-mass-reparent-parent file))
+
+(defun asdasd-note-denote-mass-reparent-embark (file)
+  "action to reparent to picked parent"
+  (unless (or current-prefix-arg asdasd-note-denote-mass-reparent-parent) (call-interactively 'asdasd-note-denote-mass-reparent-pick-parent)
+          )
+  (denote-sequence-reparent-recursive file asdasd-note-denote-mass-reparent-parent))
+
 
 (use-package denote
+  :demand t
   :hook (dired-mode . denote-dired-mode)
   :bind*
-  ("C-c n n" . denote-open-or-create)
-  ("C-c n r" . denote-rename-file)
-  ("C-c n l" . denote-link)
-  ("C-c n b" . denote-backlinks)
-  ("C-c n d" . denote-dired)
-  ("C-c n g" . denote-grep)
+  ("C-' n" . denote-open-or-create)
+  ("C-' r" . denote-rename-file)
+  ("C-' l" . denote-link)
+  ("C-' b" . denote-backlinks)
+  ("C-' d" . denote-dired)
+  ("C-' g" . denote-grep)
   (:map embark-general-map
-        ("r" . asdasd-note-denote-embark-reparent))
+        ("r" . asdasd-note-denote-embark-reparent)
+        ("R" . asdasd-note-denote-mass-reparent-embark))
   (:map embark-general-map
         ("m" . asdasd-note-denote-sequence-embark-multifile))
   
@@ -92,7 +120,8 @@
    `((howm . asdasd-note-denote-howm-template)))
   (denote-use-template 'howm)
   (denote-directory (expand-file-name "~/howm"))
-  (denote-dired-directories (list (expand-file-name "~/howm")))
+  (denote-dired-directories (
+                             list (expand-file-name "~/howm")))
   ;; Automatically rename Denote buffers when opening them so that
   ;; instead of their long file name they have, for example, a literal
   ;; "[D]" followed by the file's title.  Read the doc string of
@@ -112,25 +141,70 @@
 
 (use-package denote-search)
 
+(defun asdasd-note-denote-sequence-find-parent ()
+  (interactive)
+  (denote-sequence-find 'parent))
+
+(defun asdasd-note-denote-sequence-find-all-parents ()
+  (interactive)
+  (denote-sequence-find 'all-parents))
+
+(defun asdasd-note-denote-sequence-find-children ()
+  (interactive)
+  (denote-sequence-find 'children))
+
+(defun asdasd-note-denote-sequence-find-all-children ()
+  (interactive)
+  (denote-sequence-find 'all-children))
+
+(defun asdasd-note-denote-sequence-find-siblings ()
+  (interactive)
+  (denote-sequence-find 'siblings))
+
+
+
 (use-package denote-sequence
+  :demand t
   :custom (denote-sequence-scheme 'alphanumeric)
   :bind*
-  ("C-c n s t" . asdasd-note-denote-sequence-temp)
-  ("C-c n s d" . denote-sequence-dired)
-  ("C-c n s p" . denote-sequence-new-parent)
-  ("C-c n s R" . denote-sequence-reparent)
-  ("C-c n s r" . denote-sequence-reparent-recursive)
-  ("C-c n s h" . denote-sequence-view-hierarchy)
-  ("C-c n s s" . denote-sequence)
-  ("C-c n s C" . denote-sequence-new-child)
-  ("C-c n s c" . denote-sequence-new-child-of-current)
-  ("C-c n s f" . asdasd-note-denote-sequence-find)
-  ("C-c n s F" . denote-sequence-find))
+  (:prefix-map asdasd-note-denote-map
+               :prefix "C-'"
+               ("p" . asdasd-note-denote-sequence-find-parent)
+               ("o" . asdasd-note-denote-sequence-find-children)
+               ("k" . denote-sequence-find-previous-sibling)
+               ("'" . denote-sequence-find-next-sibling)
+               )
+  (:prefix-map asdasd-note-denote-sequence-prefix-map
+               :prefix "C-' s"
+               ("t" . asdasd-note-denote-sequence-temp)
+               ("d" . denote-sequence-dired)
+               ("p" . denote-sequence-new-parent)
+               ("R" . denote-sequence-reparent)
+               ("r" . denote-sequence-reparent-recursive)
+               ("h" . denote-sequence-view-hierarchy)
+               ("s" . denote-sequence)
+               ("c C" . denote-sequence-new-child)
+               ("c c" . denote-sequence-new-child-of-current)
+               ("c S" . denote-sequence-new-sibling)
+               ("c s" . denote-sequence-new-sibling-of-current)) 
+  (:prefix-map asdasd-note-denote-sequence-find-prefix-map
+               :prefix "C-' s f"
+               ("f" . asdasd-note-denote-sequence-find)
+               ("p" . asdasd-note-denote-sequence-find-parent)
+               ("P" . asdasd-note-denote-sequence-find-all-parents)
+               ("c" . asdasd-note-denote-sequence-find-children)
+               ("C" . asdasd-note-denote-sequence-find-all-children)
+               ("s" . asdasd-note-denote-sequence-find-siblings)))
+
+
+
 
 
 (use-package consult-denote)
 
-(use-package denote-agenda ())
+(use-package denote-agenda
+  :custom (denote-agenda-include-regexp "todo")
+  :config (denote-agenda-insinuate))
 
 
 (provide 'asdasd-note-denote)

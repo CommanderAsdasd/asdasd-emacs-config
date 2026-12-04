@@ -129,5 +129,6 @@ Works like `embark-copy-as-kill' but cleans the heading first."
 
 (advice-add #'embark-org-insert-link-to :before 'asdasd-ux-completion-consult-embark-org-id-get-create-advice)
 (advice-add #'embark-org-insert-link-to :after 'asdasd-ux-advice-add-newline)
+(advice-add #'embark-insert :after 'asdasd-ux-advice-add-newline)
 
 (provide 'asdasd-ux-completion-consult-embark)

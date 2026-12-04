@@ -16,6 +16,7 @@
   )
 
 (use-package multifiles
+  :demand t
   :straight (multifiles :host github :repo "magnars/multifiles.el")
   :config 
   :bind (:map embark-org-src-block-map
@@ -29,7 +30,7 @@
   )
 
 (use-package chunk-edit
-  :straight (mirror-text :host github :repo "vkazanov/chunk-edit")
+  :straight (chunk-edit :host github :repo "vkazanov/chunk-edit")
   :bind
   ;; (("C-c n" . chunk-edit-insert-region)
   ;;        :map embark-org-src-block-map

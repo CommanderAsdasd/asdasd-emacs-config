@@ -1,5 +1,8 @@
 (require 'pp)
 
+(defun asdasd-ux-config-required-p (sym)
+  (when (featurep sym) t))
+
 (defun asdasd-ux-config-get-modules-with-submodules ()
   "second part of file name in ELS dir"
   (interactive)
@@ -40,6 +43,7 @@
   "grep els dir"
   (interactive)
   (consult-ripgrep els))
+
 
 
 (defun asdasd-ux-config-load (&optional files)

@@ -3,9 +3,25 @@
 
 (use-package agent-shell
   :after acp
-  :straight (:host github :repo "xenodium/agent-shell"))
+  :straight (:host github :repo "xenodium/agent-shell")
+  :config
+  ;; Let Codex choose its default model for new sessions.
+  (setq agent-shell-openai-default-model-id nil)
+  ;; npm's Windows .cmd wrapper fails when the install path contains "(".
+  ;; Start its JavaScript entry point directly, without cmd.exe parsing it.
+  (when (eq system-type 'windows-nt)
+    (let* ((launcher (executable-find "codex-acp"))
+           (node (executable-find "node"))
+           (entry (and launcher
+                       (expand-file-name
+                        "../lib/node_modules/@agentclientprotocol/codex-acp/dist/index.js"
+                        (file-name-directory launcher)))))
+      (when (and node entry (file-exists-p entry))
+        (setq agent-shell-openai-codex-acp-command (list node entry))))))
 
-
+;; (use-package agent-shell-plus
+;;   :after agent-shell
+;;   :straight (:host github :repo "timvisher-dd/agent-shell-plus"))
 
 (use-package gptel
   ;; :preface (gptel-make-gh-copilot "Copilot")

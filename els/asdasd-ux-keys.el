@@ -123,7 +123,7 @@ If KEY-SEQUENCE is omitted, prompt for one."
   ("C-M-l" . backward-kill-sexp)
   ("C-M-S-l" . kill-whole-line)
   ("C-S-f" . kill-whole-line)
-  ("M-Q" . async-shell-command)
+  ("M-Q" . (lambda () (interactive) (org-node-add-tags "personal")))
   ("<insert>" . clipboard-yank))
 
 

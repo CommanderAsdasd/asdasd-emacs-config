@@ -1,5 +1,3 @@
-(require 'vertico)
-
 (defun asdasd-ux-advice-vertico-sort-alpha (&rest args)
   "modify `vertico-sort-override-function` before `my-function` runs."
   ;; (setq vertico-sort-override-function #'vertico-sort-alpha)

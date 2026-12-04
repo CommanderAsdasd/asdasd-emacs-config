@@ -10,3 +10,4 @@
                '(python-mode . ("basedpyright-langserver" "--stdio")))
   )
 
+(provide 'asdasd-eglot)

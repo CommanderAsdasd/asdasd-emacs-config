@@ -28,17 +28,26 @@
 
 (defun asdasd-async-shell-command-advice (args)
   "Add date and command to output buffer name"
-  (let ((buffer-name (concat (format-time-string "[%Y-%m-%d %H:%M:%S] ")
+  (let ((output-buffer (concat (format-time-string "[%Y-%m-%d %H:%M:%S] ")
                              (or (nth 1 args) shell-command-buffer-name-async)
                              " $ "
-                             (nth 0 args))))
+                             (nth 0 args)))
+        (error-buffer))
     (if (nth 1 args)
-        (setf (nth 1 args) buffer-name)
-        (cons args buffer-name))
-    )
+        (setf (nth 1 args) output-buffer)
+      (setf args (list (car args)
+                       output-buffer
+                       output-buffer)
+            
+               ;
+        )))
+  
+    
   
   
   args)
+
+  
 
 
 
