@@ -46,6 +46,7 @@
                          "asdasd-code-compile.el"
                          "asdasd-code-hy.el"
                          "asdasd-code-git.el"
+                         "asdasd-sync.el"
                          "asdasd-scratch.el"
                          "asdasd-code-snippet.el"
                          "asdasd-code-structure.el"
