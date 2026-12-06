@@ -42,6 +42,7 @@
                          "asdasd-note-org-babel.el"
                          "asdasd-async.el"
                          "asdasd-note-org-agenda.el"
+                         "asdasd-note-org-agenda-dumb.el"
                          "asdasd-note-org-src.el"
                          "asdasd-code-compile.el"
                          "asdasd-code-hy.el"
