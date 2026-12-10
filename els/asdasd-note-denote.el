@@ -74,9 +74,7 @@
                          (denote-retrieve-filename-signature buffer-file-name)
                        ""))))))
 
-(defun asdasd-note-denote-sequence-embark-multifile (candidate)
-  "add CANDIDATE to multifile"
-  (asdasd-multifile-mirror-file candidate))
+
 
 (defun asdasd-note-denote-sequence-reparent-from-temp-to-permanent (&optional from to)
   (interactive (let* ((from (asdasd-note-denote-completing-read-files "reparent file:" "===2"))
@@ -112,7 +110,7 @@
         ("r" . asdasd-note-denote-embark-reparent)
         ("R" . asdasd-note-denote-mass-reparent-embark))
   (:map embark-general-map
-        ("m" . asdasd-note-denote-sequence-embark-multifile))
+        ("m" . asdasd-multifile-mirror-file))
   
   :custom
   (denote-rename-confirmations nil)
