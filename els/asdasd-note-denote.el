@@ -4,8 +4,21 @@
 (defun asdasd-note-denote-store-link-advice ()
   "store"
   )
-()
+
+
+(defun asdasd-note-denote-add-todo-tag ()
+  (interactive)
+  (let* ((file (or (buffer-file-name)
+                   (user-error "Current buffer does not visit a file")))
+         (keywords (denote-extract-keywords-from-path file)))
+    (add-to-list 'keywords "todo")
+    (denote-rename-file
+     file 'keep-current keywords
+     'keep-current 'keep-current 'keep-current)))
+
 (add-hook 'denote-after-new-note-hook 'org-id-get-create)
+(add-hook 'org-after-todo-state-change-hook 'asdasd-note-denote-add-todo-tag)
+
 
 ;; (add-hook 'denote-after-new-note-hook 'org-insert-link 2)
 

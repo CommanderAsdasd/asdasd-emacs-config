@@ -31,13 +31,26 @@
 ;; (advice-add 'async-shell-command :around #'asdasd-async-shell-command-advice)
 ;; (advice-remove 'async-shell-command 'asdasd-async-shell-command-filter-advice)
 
+;; under debugger it also works... #q
+;; (defun asdasd-async-shell-command-advice (args)
+;;   "Add date and command to output buffer name"
+;;   (if (> (length args) 1)
+;;       (setf (nth 1 args) (concat (format-time-string "[%Y-%m-%d %H:%M:%S] ") (or (nth 1 args) shell-command-buffer-name-async) " $ " (nth 0 args)))
+;;     )
+;;   args
+;;   )
+
 (defun asdasd-async-shell-command-advice (args)
-  "Add date and command to output buffer name"
-  (if (> (length args) 1)
-      (setf (nth 1 args) (concat (format-time-string "[%Y-%m-%d %H:%M:%S] ") (or (nth 1 args) shell-command-buffer-name-async) " $ " (nth 0 args)))
-    )
-  args
-  )
+  "Add date and command to the output buffer name."
+  (let ((output (cadr args)))
+    (if (or (null output) (stringp output))
+        (cons (car args)
+              (cons (format "[%s] %s $ %s"
+                            (format-time-string "%Y-%m-%d %H:%M:%S")
+                            (or output shell-command-buffer-name-async)
+                            (car args))
+                    (cddr args)))
+      args)))
 
 (advice-add 'async-shell-command :filter-args #'asdasd-async-shell-command-advice)
 

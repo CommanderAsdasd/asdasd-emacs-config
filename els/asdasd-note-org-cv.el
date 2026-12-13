@@ -3,5 +3,5 @@
 
 (use-package org-cv
   :straight nil
-    :load-path "d:/git/org-cv/"
+    :load-path "d:/vcs/org-cv/"
     :init (require 'ox-moderncv))

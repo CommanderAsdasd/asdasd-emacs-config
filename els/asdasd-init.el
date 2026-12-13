@@ -31,6 +31,7 @@
                          "asdasd-ux-narrow.el"
                          "asdasd-ui-tab.el"                        
                          "asdasd-shell-mingw-bash.el"
+                         "asdasd-shell-wsl.el"
                          "asdasd-code.el"
                          "asdasd-code-lang-shells.el"
                          "asdasd-text-grep.el"

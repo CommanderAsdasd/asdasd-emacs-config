@@ -29,7 +29,7 @@
   (let* ((region (buffer-substring-no-properties (region-beginning) (region-end)))
          (string-path (windize-path region))))
     (delete-region (region-beginning) (region-end))
-    (insert string-path)))
+    (insert string-path))
 
 (defun asdasd-os-path-windize-emacs (&optional path)
   ""

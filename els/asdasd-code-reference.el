@@ -1,3 +1,4 @@
+
 (use-package dumb-jump
   :demand t
   :config (add-hook 'xref-backend-functions #'dumb-jump-xref-activate)

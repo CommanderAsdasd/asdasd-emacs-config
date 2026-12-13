@@ -1,8 +1,3 @@
-(use-package server
-  :config (server-start))
-
-
-
 (defun asdasd-ux-os-list-windows-titles ()
     (interactive)
     (let ((shell-file-name "powershell"))

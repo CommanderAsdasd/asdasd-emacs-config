@@ -7,7 +7,7 @@
 
 (use-package info
   :straight (:type built-in)
-  :config (add-to-list 'Info-directory-list "d:/git/sicp-info/."))
+  :config (add-to-list 'Info-directory-list "d:/vcs/sicp-info/."))
 
 (defun info-multiple ()
   (rename-buffer

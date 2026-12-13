@@ -42,8 +42,6 @@
   )
 
 
-
-
 (defcustom els (expand-file-name "els/" user-emacs-directory)
   "directory where all the elisp files are stored."
   :type 'directory

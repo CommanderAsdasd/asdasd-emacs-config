@@ -1,22 +1,14 @@
-
 (use-package gptel
   :config
   ;; OpenRouter offers an OpenAI compatible API
-  (setq gptel-model  'nvidia/nemotron-3-super-120b-a12b:free
-        gptel-backend
-        (gptel-make-openai "OpenRouter"               ;Any name you want
-          :host "openrouter.ai"
-          :endpoint "/api/v1/chat/completions"
-          :key #'gptel-api-key-from-auth-source
-          :models '(openai/gpt-3.5-turbo
-                    anthropic/claude-opus-4.6
-                    nvidia/nemotron-3-super-120b-a12b:free
-                    stepfun/step-3.5-flash:free
-                    mistralai/mixtral-8x7b-instruct
-                    meta-llama/codellama-34b-instruct
-                    codellama/codellama-70b-instruct
-                    google/palm-2-codechat-bison-32k
-                    google/gemini-pro)))
+  :custom
+  (gptel-model  'nvidia/nemotron-3-super-120b-a12b:free)
+                (gptel-backend
+                 (gptel-make-openai "OpenRouter"               ;Any name you want
+                   :host "openrouter.ai"
+                   :endpoint "/api/v1/chat/completions"
+                   :key #'gptel-api-key-from-auth-source
+                   :models '(nvidia/nemotron-3-super-120b-a12b:free)))
   :bind
   ("M-s g g" . gptel)
   ("M-s g r" . gptel-rewrite)
@@ -24,8 +16,14 @@
   ("M-s g m" . gptel-mode))
 
 (use-package agent-shell
-  :custom (agent-shell-openai-codex-environment )
-  :straight (:host github :repo "xenodium/agent-shell"))
+  ;; :custom
+  ;; (agent-shell-openai-codex-environment )
+  :straight (:host github :repo "xenodium/agent-shell")
+  :bind ("C-c s a" .  agent-shell-openai-start-codex))
+
+(use-package agent-shell-plus
+  :after agent-shell
+  :straight (:host github :repo "timvisher-dd/agent-shell-plus"))
 
 (use-package carriage
   :straight (carriage :type git :host github :repo "gnu-emacs-ru/carriage")
@@ -33,7 +31,7 @@
 
 ;; (use-package carriage
 ;;   :straight nil
-;;   :load-path "d:/git/carriage/lisp"
+;;   :load-path "d:/vcs/carriage/lisp"
 ;;   :commands (carriage-mode carriage-global-mode))
 
 (defvar brave-search-api-key

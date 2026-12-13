@@ -16,10 +16,13 @@
   "read from list of tags")
 
 
-(defun asdasd-embark-edebug-instrument-function (function)
+(defun asdasd-embark-edebug-function-instrument (function)
   ""
-  (edebug-instrument-function (intern (substring-no-properties function)))
-  )
+  (save-excursion (edebug-instrument-function (intern (substring-no-properties function)))))
+
+(defun asdasd-embark-edebug-function-remove-instrumentation (function)
+  ""
+  (save-excursion (edebug-remove-instrumentation (list (intern (substring-no-properties function))))))
 
 (defun asdasd-embark-edebug-eval-expression (candidate)
   ""
@@ -108,6 +111,7 @@ Works like `embark-copy-as-kill' but cleans the heading first."
         ("l" .  asdasd-embark-setq-local)
         ("Q" . asdasd-embark-edebug-eval-expression))
   (:map embark-identifier-map
+        ("g" . getenv)
         ("p" . system-packages-install)
         ("P" . system-packages-uninstall))
   (:map embark-package-map
@@ -118,7 +122,8 @@ Works like `embark-copy-as-kill' but cleans the heading first."
         ("T" . asdasd-note-org-node-embark-add-to-transclusion)
         ("n i" . asdasd-note-org-node-embark-insert))
   (:map embark-function-map
-        ("D" . asdasd-embark-edebug-instrument-function)
+        ("D" . asdasd-embark-edebug-function-instrument)
+        ("R" . asdasd-embark-edebug-function-remove-instrumentation)
         ("Q" . asdasd-embark-edebug-eval-expression))
   (:map embark-org-heading-map
         ("*" . asdasd-embark-org-copy-heading-as-kill)))

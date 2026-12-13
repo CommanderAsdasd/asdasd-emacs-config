@@ -1,5 +1,6 @@
 (use-package ediff
-  :custom ediff-window-setup-function 'ediff-setup-windows-plain)
+  :custom ediff-window-setup-function 'ediff-setup-windows-plain
+  :bind (:map ediff-meta-mode-map ("o" . ediff-next-difference)))
 
 (defun get-words-from-buffer (buffer)
   "Extract unique words from BUFFER as a hash table."

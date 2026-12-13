@@ -1,16 +1,28 @@
 ;; (use-package w32-browser)
 (require 'asdasd-emacs-api)
 
+(defun  my/region-text-if-active ()
+    "Return the current region as a string if the mark is active."
+    (when (use-region-p)
+      (buffer-substring-no-properties (region-beginning) (region-end))))
+
 (defun asdasd-os-win-cygpath-to-windows (path)
-  (interactive "FPath:")
+  (interactive (list (or (my/region-text-if-active) (read-file-name "path:" path)));; "FPath:"
+               )
   (kill-new (shell-command-to-string (format "cygpath -w \"%s\"" path))))
+
+(defun asdasd-os-win-cygpath-to-cyg (path)
+  "returns cy"
+  (interactive (list (or (my/region-text-if-active) (read-file-name "path:" path)));; "FPath:"
+               )
+  (kill-new (shell-command-to-string (format "cygpath \"%s\"" path))))
 
 (defun asdasd-os-win-wsl-p ()
   "is running on WSL"
   (cond ((getenv "WSLENV")
          t)))
 
-(defcustom powershell-location-of-exe "c:/Windows/WinSxS/amd64_microsoft-windows-powershell-exe_31bf3856ad364e35_10.0.22621.3085_none_492e8ee57da24e0e/powershell.exe" "")
+(defcustom powershell-location-of-exe (executable-find "powershell.exe") "")
 
 (defun asdasd-os-win-set-scale (scale)
   ""
@@ -18,7 +30,7 @@
                                                                                      (min . 4294967295)))))
   (let ((shell-file-name (if (and (eq system-type 'cygwin)
                                            (fboundp 'cygwin-convert-file-name-from-windows))
-				      (cygwin-convert-file-name-from-windows powershell-location-of-exe)
+				      (cygwin-convert-file-name-from-windows )
 				      powershell-location-of-exe))
         (command "function Set-Scaling {
 param($scaling)
@@ -52,7 +64,6 @@ Set-Scaling -scaling %s
   :config
   ;; (w32-register-hot-key [M-tab])
   )
-
-
+(use-package ahk-mode)
 
 (provide 'asdasd-os-win)

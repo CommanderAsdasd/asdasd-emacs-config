@@ -1,5 +1,15 @@
+;; (require ')
+
+(defun asdasd-code-elisp-refactor-replace-symbol (symbol)
+  "replace symbol at point with chosen"
+  (interactive (list (symbol-at-point)))
+  (erefactor-rename-symbol-in-buffer (symbol-name symbol) (symbol-name (helpful--read-symbol "replace with:" nil nil))))
+
 (use-package erefactor
-  :bind ("C-c e R" . erefactor-rename-symbol-in-buffer))
+  :bind ("C-c e R" . erefactor-rename-symbol-in-buffer)
+  ("C-c e s" . asdasd-code-elisp-refactor-replace-symbol))
+
+
 
 ;; (add-hook 'emacs-lisp-mode-hook #'enable-paredit-mode)
 (use-package elisp-def

@@ -53,7 +53,6 @@
   :custom
   (org-mem-do-sync-with-org-id t)
   (org-mem-watch-dirs (list howm-directory))
-  (org-mem-roamy-do-overwrite-real-db t)
   (org-roam-db-update-on-save nil)
   :config
   (org-mem-updater-mode)

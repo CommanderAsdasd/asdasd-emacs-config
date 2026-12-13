@@ -55,9 +55,18 @@
 ")))
 
 (defun asdasd-note-howm--recursive-files-prompt-day (day)
-  (completing-read "howm note: " (directory-files-recursively howm-directory "\.org\\|\.md") nil nil (format "\\(%s\\|%s\\)+"
-                                                                                                             (asdasd-time-get-date day)
-                                                                                                             (asdasd-time-get-date day (car (s-split "T" denote-date-identifier-format))))))
+  (completing-read "howm note: " (directory-files-recursively howm-directory "\.org\\|\.md") nil nil (let ((day (if (integerp day) day (car day))))
+       (format "\\(%s\\|%s\\)+"
+               (asdasd-time-get-date day (if (and current-prefix-arg (listp current-prefix-arg)) "%y-%m-" nil))
+               (asdasd-time-get-date day (car (s-split (concat (if (and current-prefix-arg (listp current-prefix-arg)) "%d" nil) "T") denote-date-identifier-format)))))))
+
+
+
+
+
+
+
+
 
 (defun asdasd-note-howm-find-file-today ()
   "prefix arg for N days back"
@@ -106,6 +115,7 @@
 (use-package howm
   :demand t
   :init
+  (require 'howm-org) ;; Write notes in Org-mode before loading howm.
   (setq howm-prefix (kbd "C-c ;"))
   (define-prefix-command 'asdasd-note-howm-prefix-map)
   :bind*
@@ -159,7 +169,6 @@
   ;; (howm-menu-recent-regexp "^*[.*] \\( +\\(.*\\)\\|\\)$")
   ;; (howm-menu-recent-regexp "^*[.*] \\( +\\(.*\\)\\|\\)$")
   :config
-  (require 'howm-org) ;; Write notes in Org-mode.
   (setq howm-view-header-format "\n* [[file:%s]]\n")
   (add-hook 'howm-create-hook '(lambda () (org-id-get-create)))
   (add-hook 'org-mode-hook 'howm-mode)
@@ -175,5 +184,7 @@
 ;; (defun asdasd-note-howm-close-todo ()
 ;;   ""
 ;;   (replace-regexp "\\][!|~]" "]." nil (use-region-beginning) (use-region-end) nil (use-region-noncontiguous-p)))
+
+(use-package calfw-howm)
 
 (provide 'asdasd-note-howm)

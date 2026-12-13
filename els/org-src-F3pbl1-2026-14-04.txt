@@ -1,0 +1,4 @@
+(defun asdasd-howm-timestamp
+    "function funcion to take timestamp from filename
+[[file:~/howm/2025/06/2025-06-19-1558-read-mails-i-got-at-first-weeks-as-osvc-2-2.org]]"
+  )

@@ -55,13 +55,14 @@
 (defun asdasd-ux-media-embark-ffmpeg-convert (candidate)
   ""
   (let ((key (read-char-choice
-          "Action: mp[3], mp[4], [a]vi, [q]uit: "
-          '(?3 ?4 ?a ?q)))
+          "Action: mp[3], mp[4], [a]vi, [w]av, [q]uit: "
+          '(?3 ?4 ?a ?w ?q)))
         (params (when current-prefix-arg (read-string "params"))))
     (pcase key
     (?3 (asdasd-ux-media-embark-ffmpeg-convert-to-mp3 candidate))
     (?4 (asdasd-ux-media-embark-ffmpeg-convert-to-mp4 candidate))
     (?a (asdasd-ux-media-embark-ffmpeg-convert-to-format candidate "avi" params))
+    (?w (asdasd-ux-media-embark-ffmpeg-convert-to-format candidate "wav" params))
     (?q (message "Quitting…")))))
 
 (defun asdasd-ux-media-embark-ffmpeg-convert-to-mp3 (object)
@@ -76,8 +77,8 @@
 
 (defun asdasd-ux-media-embark-ffmpeg-convert-to-format (object format &optional params)
   ""
-  (start-process-shell-command (concat "*" (compile-time-function-name) "*") (concat "*" (compile-time-function-name) "-" format "*")
-                               (format "ffmpeg -i '%s' '%s.%s'" (expand-file-name object) (expand-file-name object) format)))
+  (view-buffer-other-window (process-buffer (start-process-shell-command (concat "*" (compile-time-function-name) "*") (concat "*" (compile-time-function-name) "-" format "*")
+                               (format "ffmpeg -i '%s' '%s.%s'" (expand-file-name object) (expand-file-name object) format)))))
 
 ;; (use-package embark
 ;;   :bind
