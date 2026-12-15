@@ -10,7 +10,8 @@
 ;;      variable
 ;;      (read-string "set local value: " variable)))
 
-(defun asdasd-embark)
+(defun asdasd-embark-copy-nondirectory-as-kill (candidate)
+  (kill-new (file-name-nondirectory candidate)))
 
 (defun asdasd-embark-setq-local (candidate)
   "set local value for VARIABLE"
@@ -96,7 +97,9 @@ Works like `embark-copy-as-kill' but cleans the heading first."
         ("*" . asdasd-embark-org-copy-heading-as-kill))
   
   (:map embark-file-map
-        ("W" . asdasd-embark-save-full-path)
+        ("ww" . embark-copy-as-kill)
+        ("wf" . asdasd-embark-copy-nondirectory-as-kill)
+        ("wW" . asdasd-embark-save-full-path)
         ("Q" . asdasd-embark-os-file-manager-here))
   (:map embark-region-map
         ("z" . asdasd-embark-everything)
