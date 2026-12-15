@@ -1,7 +1,6 @@
 (require 'asdasd-ux-config)
 (require 'asdasd-ux-completion-consult-embark)
 
-
 ;; (defun asdasd-ux-config-grep-embark-load-file (candidate)
 ;;   "loads file of ")
 

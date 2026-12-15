@@ -10,6 +10,8 @@
 ;;      variable
 ;;      (read-string "set local value: " variable)))
 
+(defun asdasd-embark)
+
 (defun asdasd-embark-setq-local (candidate)
   "set local value for VARIABLE"
   (setq-local candidate (read-string "value:" )))
