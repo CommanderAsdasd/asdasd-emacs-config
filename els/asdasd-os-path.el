@@ -86,7 +86,17 @@
 ;;   (interactive (list default-directory))
 ;;   (setenv "PATH" (concat (getenv "PATH") dir)))
 
+(defun asdasd-os-path-cygpath-to-win (&optional path)
+  (interactive (list default-directory))
+  (let ((path (shell-command-to-string (format "cygpath -w \"%s\"" path))))
+    (kill-new path)
+    path))
 
+(defun asdasd-os-path-cygpath-to-lin (&optional path)
+  (interactive (list default-directory))
+  (let ((path (string-chop-newline (shell-command-to-string (format "cygpath \"%s\"" path)))))
+    (kill-new path)
+    path))
 
 
 (use-package env
