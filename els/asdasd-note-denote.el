@@ -80,8 +80,8 @@
   )
 
 (defun asdasd-note-denote-sequence-reparent-from-temp-to-permanent (&optional from to)
-  (interactive (let* ((from (asdasd-note-denote-completing-read-files "reparent file:" "===2"))
-                      (to (asdasd-note-denote-completing-read-files (format "reparent %s to:" from) "!===2")))
+  (interactive (let* ((from (asdasd-note-denote-completing-read-files "reparent file:" (format "===%d " asdasd-note-denote-temp-sequence-number)))
+                      (to (asdasd-note-denote-completing-read-files (format "reparent %s to:" from) (format "!===%d " asdasd-note-denote-temp-sequence-number))))
                  (list from to)))
   (denote-sequence-reparent-recursive from to))
 
@@ -153,8 +153,8 @@
     (apply orig-fn args)))
 
   (advice-add 'org-node-rename-file-by-title :around
-              #'asdasd-note-denote-org-node-rename-ignore)
-  )
+              #'asdasd-note-denote-org-node-rename-ignore))
+
 
 (use-package denote-search)
 
