@@ -1,10 +1,12 @@
 (defcustom asdasd-note-denote-temp-sequence-number 12 "where to put journal files")
+(require 'asdasd-multifiles)
 
 (setq asdasd-note-denote-link-to-file nil)
 (defun asdasd-note-denote-store-link-advice ()
   "store"
   )
 
+(add-hook 'denote-after-new-note-hook 'org-id-get-create 1)
 
 (defun asdasd-note-denote-add-todo-tag ()
   (interactive)
@@ -24,13 +26,15 @@
 
 ()
 
-(defun asdasd-note-denote-temp-sequence ()
+(defun asdasd-note-denote-sequence-temp ()
   "create"
   (interactive)
   (denote-sequence-new-child (format "%d" asdasd-note-denote-temp-sequence-number)))
 
+(defun asdasd-note-denote-completing-read-files (prompt initial)
+       (completing-read prompt (denote-sequence-get-all-files) nil nil initial))
 
-(defun my-denote-template-howm ()
+(defun asdasd-note-denote-howm-template ()
   "Insert a howm-lkokike first heading with timestamp + title, then the file path."
   (let* ((file (or (buffer-file-name) ""))
          (type (and (stringp file) (denote-filetype-heuristics file)))
@@ -50,7 +54,7 @@
 
 
 (defun asdasd-note-denote-sequence-find ()
-  "find any file under howm-directory"
+  "Find any file under howm-directory, sorted by Denote sequence."
   (interactive)
   (find-file
    (let ((vertico-sort-override-function 'denote-sequence-sort-files))
@@ -70,18 +74,38 @@
   ""
   (denote-sequence-new-child candidate))
 
-(defun asdasd-note-denote-rename-using-front-matter ()
+(defun asdasd-note-denote-rename-file-using-front-matter ()
   "autorename as front matter if denote file"
   (when (denote-file-is-note-p buffer-file-name) (denote-rename-file-using-front-matter buffer-file-name))
   )
 
+(defun asdasd-note-denote-sequence-reparent-from-temp-to-permanent (&optional from to)
+  (interactive (let* ((from (asdasd-note-denote-completing-read-files "reparent file:" "===2"))
+                      (to (asdasd-note-denote-completing-read-files (format "reparent %s to:" from) "!===2")))
+                 (list from to)))
+  (denote-sequence-reparent-recursive from to))
+
+(defvar asdasd-note-denote-mass-reparent-parent nil "where to reparent")
+
+(defun asdasd-note-denote-mass-reparent-pick-parent (file)
+  "pick parent for reparenting"
+  (interactive (list (asdasd-note-denote-completing-read-files "parent:" nil)))
+  (setq asdasd-note-denote-mass-reparent-parent file))
+
+(defun asdasd-note-denote-mass-reparent-embark (file)
+  "action to reparent to picked parent"
+  (unless (or current-prefix-arg asdasd-note-denote-mass-reparent-parent) (call-interactively 'asdasd-note-denote-mass-reparent-pick-parent)
+          )
+  (denote-sequence-reparent-recursive file asdasd-note-denote-mass-reparent-parent))
+
+
 (use-package denote
-  ;; :config (define-prefix-command 'asdasd-note-denote-sequence-map)
+  :demand t
   :hook (dired-mode . denote-dired-mode)
   :bind*
   (
         (""))
-  ("C-' s t" . asdasd-note-denote-temp-sequence)
+  ("C-' s t" . asdasd-note-denote-sequence-temp)
   ("C-' n" . denote-open-or-create)
   ("C-' s R" . denote-sequence-reparent)
   ("C-' s r" . denote-sequence-reparent-recursive)
@@ -99,6 +123,11 @@
   ("C-' g" . denote-grep)
   ("C-' s n f" . denote-rename-file-using-front-matter)
   ("C-' s n r" . denote-rename-file)
+  (:map embark-general-map
+        ("r" . asdasd-note-denote-embark-reparent)
+        ("R" . asdasd-note-denote-mass-reparent-embark))
+  (:map embark-general-map
+        ("m" . asdasd-multifile-mirror-file))
 
   
   :custom
@@ -114,7 +143,7 @@
   ;; `denote-rename-buffer-format' for how to modify this.
   :config
   (denote-rename-buffer-mode 0)
-  (add-hook 'after-save-hook 'asdasd-note-denote-rename-using-front-matter)
+  (add-hook 'after-save-hook 'asdasd-note-denote-rename-file-using-front-matter)
 
   ;; (add-hook 'howm-after-save-hook (lambda () (denote-change-file-type-and-front-matter (buffer-file-name) 'org)))
   (defun asdasd-note-denote-org-node-rename-ignore (orig-fn &rest args)
@@ -132,6 +161,26 @@
 ;; (use-package denote-folgezettel
 ;;   :straight (:host github :repo "MirkoHernandez/denote-folgezettel"))
 
+(defun asdasd-note-denote-sequence-find-parent ()
+  (interactive)
+  (denote-sequence-find 'parent))
+
+(defun asdasd-note-denote-sequence-find-all-parents ()
+  (interactive)
+  (denote-sequence-find 'all-parents))
+
+(defun asdasd-note-denote-sequence-find-children ()
+  (interactive)
+  (denote-sequence-find 'children))
+
+(defun asdasd-note-denote-sequence-find-all-children ()
+  (interactive)
+  (denote-sequence-find 'all-children))
+
+(defun asdasd-note-denote-sequence-find-siblings ()
+  (interactive)
+  (denote-sequence-find 'siblings))
+
 (use-package denote-sequence
   :custom (denote-sequence-scheme 'alphanumeric))
 
@@ -144,5 +193,7 @@
 (use-package denote-journal)
 
 (use-package denote-silo)
+
+(use-package consult-denote)
 
 (provide  'asdasd-note-denote)

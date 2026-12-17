@@ -22,3 +22,4 @@
          (:map embark-org-src-block-map ("m" . chunk-edit--insert-region))
          (:map embark-buffer-map ("m" . chunk-edit--insert-region))))
 
+(provide 'asdasd-multifiles)
