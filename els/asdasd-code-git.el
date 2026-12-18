@@ -16,6 +16,12 @@
 
 (use-package git)
 
+(defun asdasd-code-git-compare-work-home ()
+  (interactive)
+  (let ((default-directory els))
+    (magit-fetch)
+    (magit-ediff-compare "")))
+
 (defun magit-stash-edit-message (stash message)
   "Change STASH's message to MESSAGE."
   (interactive
