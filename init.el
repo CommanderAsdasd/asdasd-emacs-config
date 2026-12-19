@@ -52,3 +52,4 @@
 
 (asdasd-ux-config-load '("asdasd-init.el"))
 (put 'narrow-to-region 'disabled nil)
+(put 'list-timers 'disabled nil)

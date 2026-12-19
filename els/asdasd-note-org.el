@@ -45,6 +45,7 @@
      (org-occur "#\\+begin"))
    
    :custom
+   (org-not-done-keywords '("TODO"))
    (org-cycle-separator-lines 0)
    (org-imenu-depth 10)
    (org-clock-persist t)  

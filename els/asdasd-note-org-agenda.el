@@ -5,7 +5,7 @@
   :custom (org-agenda-sorting-strategy '((agenda time-down habit-down urgency-down category-keep)
                                          (todo time-up priority-down category-keep) (tags urgency-down category-keep)
                                          (search category-keep)))
-  (org-agenda-files "~/.emacs-agenda-files")
+  ;; (org-agenda-files "~/.emacs-agenda-files")
   :bind ("C-c o a" . org-agenda)
   ;; (org-agenda-files
   ;;          (last (sort (org-node-list-files)

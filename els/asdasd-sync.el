@@ -138,4 +138,9 @@ Changes outside the configured paths are not included in the commit."
 (asdasd-sync-start)
 
 
+(defun asdasd-sync-compare-home-against-work ()
+  (let ((default-directory els)))
+  ()
+  )
+
 (provide 'asdasd-sync)

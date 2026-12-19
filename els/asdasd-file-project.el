@@ -23,6 +23,10 @@
     (let (;; (subdir (if (string= type "git") "git" ""))
           (dir (expand-file-name title (concat "d:/" type))))
       (make-directory dir t)
+      (goto-char (point-max))
+      (insert (format "# Local Variables:
+default-directory: %s
+# End:" dir))
       (message "Created: %s" dir))))
 
 (use-package project
