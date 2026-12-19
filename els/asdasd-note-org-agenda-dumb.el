@@ -1,26 +1,57 @@
 (require 'org-agenda)
 (require 'button)
 
+(defun dumb-agenda-file-todo-keywords (file)
+  "Return the TODO states defined for FILE by Org."
+  (with-temp-buffer
+    (setq default-directory (file-name-directory file)
+          buffer-file-name file)
+    (insert-file-contents file)
+    (org-mode)
+    (copy-sequence org-todo-keywords-1)))
+
+(defun dumb-agenda-todo-regexp (keywords)
+  "Return a heading regexp matching KEYWORDS."
+  (when keywords
+    (concat "^\\*+ +\\(" (regexp-opt keywords) "\\)\\(?:[ \\t]+\\|$\\)")))
+
 (defun dumb-agenda-rg-todos (directory keywords)
   "Return (FILE LINE KEYWORD HEADING) matches under DIRECTORY.
-  KEYWORDS are the TODO states to search for."
+  KEYWORDS are the global TODO states.  Use file-local states when defined."
   (let ((default-directory directory)
-        (keyword-re (concat "^\\*+ +\\(" (regexp-opt keywords) "\\)\\(?:[ \t]+\\|$\\)"))
+        (local-files (make-hash-table :test 'equal))
+        (global-re (dumb-agenda-todo-regexp keywords))
+        headings
         matches)
-    (when keywords
-      (with-temp-buffer
-        (let ((status (process-file "rg" nil t nil "--line-number" "--no-heading"
-                                    "--glob" "*.org" "^\\*+ +[^[:space:]]+" ".")))
-          (unless (memq status '(0 1))
-            (error "rg failed with status %s" status)))
-        (goto-char (point-min))
-        (while (re-search-forward "^\\(.+\\):\\([0-9]+\\):\\(.*\\)$" nil t)
-          (let ((file (expand-file-name (match-string 1) directory))
-                (line (string-to-number (match-string 2)))
-                (heading (match-string 3)))
-            (when (string-match keyword-re heading)
-              (push (list file line (match-string 1 heading)
-                          (substring heading (match-end 0))) matches))))))
+    (with-temp-buffer
+      (let ((status (process-file "rg" nil t nil "--line-number" "--no-heading"
+                                  "--glob" "*.org"
+                                  "-e" "^\\*+ +[^[:space:]]+"
+                                  "-e" "(?i)^[ \\t]*#\\+(TODO|SEQ_TODO|TYP_TODO):"
+                                  ".")))
+        (unless (memq status '(0 1))
+          (error "rg failed with status %s" status)))
+      (goto-char (point-min))
+      (while (re-search-forward "^\\(.+\\):\\([0-9]+\\):\\(.*\\)$" nil t)
+        (let ((file (expand-file-name (match-string 1) directory))
+              (line (string-to-number (match-string 2)))
+              (text (match-string 3)))
+          (if (string-prefix-p "*" text)
+              (push (list file line text) headings)
+            (puthash file t local-files)))))
+    (maphash (lambda (file _)
+               (puthash file
+                        (cons t (dumb-agenda-todo-regexp
+                                 (dumb-agenda-file-todo-keywords file)))
+                        local-files))
+             local-files)
+    (dolist (item (nreverse headings))
+      (pcase-let ((`(,file ,line ,heading) item))
+        (let* ((local (gethash file local-files))
+               (keyword-re (if local (cdr local) global-re)))
+          (when (and keyword-re (string-match keyword-re heading))
+            (push (list file line (match-string 1 heading)
+                        (substring heading (match-end 0))) matches)))))
     (nreverse matches)))
 
 
