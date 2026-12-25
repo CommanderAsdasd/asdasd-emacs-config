@@ -57,7 +57,7 @@
 
 (defun asdasd-ux-config-load ()
   (interactive)
-  (asdasd-ux-config--load 'load-file)
+  (call-interactively 'load-file)
   
   )
 

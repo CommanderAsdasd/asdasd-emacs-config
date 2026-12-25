@@ -82,6 +82,16 @@ Works like `embark-copy-as-kill' but cleans the heading first."
     ""
     (kill-new (file-name-directory (buffer-file-name (get-buffer buffer-name)))))
 
+(defun asdasd-embark-insert-replace (candidate)
+  "replace CANDIDATE with "
+  ;; (delete-region embark--mark-target)
+  ;; (prin1 )
+  (let ((bounds (plist-get (car (embark--targets)) :bounds))
+        (beg (car bounds))
+        (end (cdr bounds)))
+    (delete-region beg end)
+    (read-string "MReplace with:" ))
+  )
 
 (use-package embark
   :custom (embark-quit-after-action nil)
@@ -122,6 +132,7 @@ Works like `embark-copy-as-kill' but cleans the heading first."
         ("T" . asdasd-note-org-node-embark-add-to-transclusion)
         ("n i" . asdasd-note-org-node-embark-insert))
   (:map embark-function-map
+        ("I" . asdasd-embark-insert-replace)
         ("D" . asdasd-embark-edebug-function-instrument)
         ("R" . asdasd-embark-edebug-function-remove-instrumentation)
         ("Q" . asdasd-embark-edebug-eval-expression))
