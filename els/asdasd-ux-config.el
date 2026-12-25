@@ -41,10 +41,10 @@
   (consult-ripgrep els))
 
 
-(defun asdasd-ux-config-load (&optional files)
+(defun asdasd-ux-config--load (&optional files)
   "loads file from els dir
   FILES is a list"
-  (interactive)
+  
   (let ((default-directory els))
     (if files
         (mapc (lambda (file) (condition-case err
@@ -53,7 +53,13 @@
                                 (progn (message "require %s failed with %s, loading" file err)
                                       (load-file file)))))
               files)
-      (call-interactively 'load-file))))
+      )))
+
+(defun asdasd-ux-config-load ()
+  (interactive)
+  (asdasd-ux-config--load 'load-file)
+  
+  )
 
 (defun asdasd-ux-config-require (&optional files)
   "requires FILES from els dir
