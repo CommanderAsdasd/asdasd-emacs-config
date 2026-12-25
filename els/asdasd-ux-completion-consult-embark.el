@@ -83,9 +83,7 @@ Works like `embark-copy-as-kill' but cleans the heading first."
     (kill-new (file-name-directory (buffer-file-name (get-buffer buffer-name)))))
 
 (defun asdasd-embark-insert-replace (candidate)
-  "replace CANDIDATE with "
-  ;; (delete-region embark--mark-target)
-  ;; (prin1 )
+  "replace CANDIDATE with kill-ring or user prompt"
   (let* ((bounds (plist-get (car (embark--targets)) :bounds))
         (beg (car bounds))
         (end (cdr bounds))

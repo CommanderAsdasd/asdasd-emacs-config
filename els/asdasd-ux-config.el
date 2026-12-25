@@ -1,5 +1,8 @@
 (require 'pp)
 
+(defcustom asdasd-ux-config-modules-file "Active modules list" )
+(defvar asdasd-ux-config--temp-modules-file "Last loaded modules list")
+
 (defun asdasd-ux-config-get-modules-with-submodules ()
   "second part of file name in ELS dir"
   (interactive)
@@ -44,22 +47,27 @@
 (defun asdasd-ux-config--load (&optional files)
   "loads file from els dir
   FILES is a list"
-  
-  (let ((default-directory els))
-    (if files
-        (mapc (lambda (file) (condition-case err
+  (mapc (lambda (file) (condition-case err
                                  (require (intern (file-name-base file)))
                                ((error)
                                 (progn (message "require %s failed with %s, loading" file err)
                                       (load-file file)))))
-              files)
-      )))
-
-(defun asdasd-ux-config-load ()
-  (interactive)
-  (call-interactively 'load-file)
+        files)
   
   )
+
+(defun asdasd-ux-config-load (file)
+  "why do I even need it, just load-file do?"
+  (interactive (list (read-file-name "Load config: " els)))
+  (load-file file)))
+
+(defun asdasd-ux-config-read (file)
+  (with-temp-buffer
+    (insert-file-contents file)
+    (goto-char (point-min))
+    (let ((read-circle nil))
+      (read (current-buffer)))))
+
 
 (defun asdasd-ux-config-require (&optional files)
   "requires FILES from els dir
