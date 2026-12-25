@@ -9,3 +9,5 @@
   :config
   (unless (server-running-p)
     (server-start)))
+
+(provide 'asdasd-os-server)

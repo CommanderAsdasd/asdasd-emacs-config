@@ -127,3 +127,5 @@ DIR is handled as by `windmove-other-window-loc'."
    ("C-x C-a b" . activities-switch-buffer)
    ("C-x C-a g" . activities-revert)
    ("C-x C-a l" . activities-list)))
+
+(provide 'asdasd-ux-window)

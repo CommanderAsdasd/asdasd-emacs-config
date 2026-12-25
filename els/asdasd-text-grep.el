@@ -28,3 +28,4 @@ STRINGS, which defaults to a newline."
         ("W" . asdasd-text-grep-copy-content-as-kill)))
 
 
+(provide 'asdasd-text-grep)

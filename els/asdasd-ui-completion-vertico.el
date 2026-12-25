@@ -4,6 +4,7 @@
   :custom (vertico-sort-function 'vertico-sort-history-length-alpha)
   )
 
+(use-package vertico-posframe)
 
 ;; marginalia - annotations for completion candidates
 (use-package marginalia
@@ -14,3 +15,5 @@
 
 (use-package vertico-truncate
   :straight (:host github :repo "jdtsmith/vertico-truncate"))
+
+(provide 'asdasd-ui-completion-vertico)

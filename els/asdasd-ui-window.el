@@ -23,3 +23,4 @@
 
 
 (use-package quick-peek)
+(provide 'asdasd-ui-window)

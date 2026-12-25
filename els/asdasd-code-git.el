@@ -25,3 +25,4 @@
   (interactive)
   (async-shell-command (format "wsl -e bash -c \"cd /mnt/%s ; git fetch\"" (string-replace ":" "" default-directory)) "*wsl-fetch*" "*wsl-fetch*"))
 
+(provide 'asdasd-code-git)

@@ -62,3 +62,5 @@
   "write-file next to file with name file-name-base + car kill-ring + .extension"
   (interactive)
   (write-file (concat (file-name-base (buffer-file-name)) "_" (car kill-ring)  "_" (url-file-extension (buffer-file-name)))))
+
+(provide 'asdasd-ux-files)

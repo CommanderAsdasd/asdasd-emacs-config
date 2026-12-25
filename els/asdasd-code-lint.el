@@ -3,3 +3,5 @@
 
 (use-package flycheck
   :config )
+
+(provide 'asdasd-code-lint)

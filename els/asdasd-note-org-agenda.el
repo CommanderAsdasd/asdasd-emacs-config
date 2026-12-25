@@ -40,3 +40,5 @@ methods the save hook cannot detect, like file synchronization."
 
 
 (use-package nano-agenda)
+
+(provide 'asdasd-note-org-agenda)

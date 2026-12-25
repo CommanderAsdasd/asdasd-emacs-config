@@ -54,3 +54,4 @@ Uses face 'highlight' for highlighting."
                          (make-overlay (match-beginning 0) (match-end 0))
                          'face 'highlight))))
                   common-words))))))
+(provide 'asdasd-ux-text-diff)

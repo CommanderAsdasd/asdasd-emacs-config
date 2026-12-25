@@ -10,3 +10,4 @@
 
 (defvar asdasd-ux-keyboard-layout-eng '(1033 . 1033))
 ;; (if () (add-hook 'focus-in-hook '(lambda () (w32-set-keyboard-layout asdasd-ux-keyboard-layout-eng))))
+(provide 'asdasd-ux-keyboard)

@@ -60,7 +60,6 @@
 
 (advice-add 'asdasd-ux-buffer-switch-to-org :around #'asdasd-ux-advice-vertico-sort-alpha)
 
-
 (defun asdasd-ux-buffer-switch-to-org-src ()
   ""
   (interactive)

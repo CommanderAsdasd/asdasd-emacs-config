@@ -39,3 +39,5 @@
 
 (use-package doc-view
   :bind (:map doc-view-mode-map ("o" . doc-view-next-page)))
+
+(provide 'asdasd-ux)

@@ -1,3 +1,4 @@
 (use-package smartparens
-  :straight t
-  )
+  :straight t)
+
+(provide 'asdasd-code-structure-smartparens)

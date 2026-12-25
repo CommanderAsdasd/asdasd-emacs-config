@@ -71,9 +71,17 @@
                                (format "ffmpeg -i '%s' '%s.mp3'" (expand-file-name object) (expand-file-name object))))
 
 (defun asdasd-ux-media-embark-ffmpeg-convert-to-mp4 (object)
-  ""
-  (switch-to-buffer-other-window (process-buffer (start-process-shell-command (concat "*" (compile-time-function-name) "*") (concat "*" (compile-time-function-name) "*")
-                               (format "ffmpeg -i '%s' '%s.mp4'" (expand-file-name object) (expand-file-name object))))))
+  "Convert OBJECT to MP4, prompting for the output video height."
+  (let* ((size (completing-read "Output size: "
+                                '("2160p" "1080p" "720p" "480p" "original")
+                                nil t nil nil "original"))
+         (buffer-process-name (format "*%s*" (compile-time-function-name)))
+         (args (append (list "-i" (expand-file-name object))
+                       (unless (string= size "original")
+                         (list "-vf" (format "scale=-2:%s" (substring size 0 -1))))
+                       (list (concat (expand-file-name object) ".mp4")))))
+    (switch-to-buffer-other-window
+     (process-buffer (apply #'start-process buffer-process-name buffer-process-name "ffmpeg" args)))))
 
 (defun asdasd-ux-media-embark-ffmpeg-convert-to-format (object format &optional params)
   ""

@@ -7,3 +7,4 @@
 
 (setq frame-title-format '(multiple-frames "%b" ("" "%b - GNU Emacs at " system-name)))
 
+(provide 'asdasd-ui-frame)

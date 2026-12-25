@@ -35,3 +35,4 @@
 
 ;; (setq locale-coding-system 'windows-1251)
 ;; (prefer-coding-system 'windows-1251)
+(provide 'asdasd-shell-mingw-bash)

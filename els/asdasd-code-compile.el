@@ -5,3 +5,4 @@
 (use-package ansi-color
     :hook (compilation-filter . ansi-color-compilation-filter)) 
 
+(provide 'asdasd-code-compile)

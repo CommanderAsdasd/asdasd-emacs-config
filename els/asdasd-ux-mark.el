@@ -21,3 +21,4 @@
 ;; (use-package smart-mark
 ;;   :)
 
+(provide 'asdasd-ux-mark)

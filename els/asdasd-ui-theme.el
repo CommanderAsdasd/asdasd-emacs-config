@@ -25,3 +25,4 @@
 
 
 (use-package load-theme-buffer-local)
+(provide 'asdasd-ui-theme)

@@ -3,3 +3,4 @@
   (persistent-scratch-save)
   (persistent-scratch-autosave-mode))
 
+(provide 'asdasd-scratch)

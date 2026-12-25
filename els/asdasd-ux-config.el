@@ -47,7 +47,12 @@
   (interactive)
   (let ((default-directory els))
     (if files
-        (mapc (lambda (file) (unwind-protect (load-file file))) files)
+        (mapc (lambda (file) (condition-case err
+                                 (require (intern (file-name-base file)))
+                               ((error)
+                                (progn (message "require %s failed with %s, loading" file err)
+                                      (load-file file)))))
+              files)
       (call-interactively 'load-file))))
 
 (defun asdasd-ux-config-require (&optional files)
@@ -56,7 +61,8 @@
   (interactive)
   (let ((default-directory els))
     (if files
-        (mapc (lambda (file) (unwind-protect (require (file-name-base file)))) files)
+        (mapc (lambda (file) (unwind-protect (require (file-name-base file))))
+              files)
       (require (intern (file-name-base (read-file-name "require: ")))))))
 
 

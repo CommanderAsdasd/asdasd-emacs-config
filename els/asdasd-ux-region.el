@@ -6,3 +6,5 @@
 
   :bind ;; ("C-M-SPC" . )
   ("C-M-S-SPC" . er/expand-region))
+
+(provide 'asdasd-ux-region)

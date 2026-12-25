@@ -28,3 +28,5 @@
 (use-package link-hint
   :bind
   ("C-M-S-i" . link-hint-open-link))
+
+(provide 'asdasd-ux-avy)

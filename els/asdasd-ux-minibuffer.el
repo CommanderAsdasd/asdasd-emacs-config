@@ -19,3 +19,5 @@
 (use-package emacs
   :custom (read-minibuffer-restore-windows nil)
   :bind ("C-S-<iso-lefttab>" . switch-to-minibuffer))
+
+(provide 'asdasd-ux-minibuffer)
