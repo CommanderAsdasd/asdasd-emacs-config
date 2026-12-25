@@ -86,12 +86,13 @@ Works like `embark-copy-as-kill' but cleans the heading first."
   "replace CANDIDATE with "
   ;; (delete-region embark--mark-target)
   ;; (prin1 )
-  (let ((bounds (plist-get (car (embark--targets)) :bounds))
+  (let* ((bounds (plist-get (car (embark--targets)) :bounds))
         (beg (car bounds))
-        (end (cdr bounds)))
+        (end (cdr bounds))
+        (replace-text (if current-prefix-arg (read-string "MReplace with:" ) (car kill-ring))))
     (delete-region beg end)
-    (read-string "MReplace with:" ))
-  )
+    (insert replace-text)))
+
 
 (use-package embark
   :custom (embark-quit-after-action nil)
